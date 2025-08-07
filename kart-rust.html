@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust Değişkenler ve Veri Tipleri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ce422b;
+            --secondary: #d73c49;
+            --accent: #a8323a;
+            --dark: #eff1f6;
+            --darker: #020617;
+            --light: #f4f4f5;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(71, 85, 105, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: var(--light);
+            min-height: 100vh;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(55, 118, 171, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 212, 59, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 60% 10%, rgba(16, 185, 129, 0.10) 0%, transparent 40%),
+                linear-gradient(120deg, #3776ab 0%, #f8fafc 60%, #ffd43b 100%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .game-title {
+            text-align: center;
+            margin: 2rem 0;
+            font-size: 2rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            aspect-ratio: 4/5;
+            perspective: 1000px;
+            cursor: pointer;
+            min-height: 350px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card-front {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            transform: rotateY(180deg);
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .card-description {
+            font-size: 1.1rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+
+        .card-example {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            text-align: left;
+            width: 100%;
+            font-size: 1rem;
+            white-space: pre;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .progress-bar {
+            background: rgba(206, 66, 43, 0.1);
+            border-radius: 9999px;
+            height: 10px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            border: 2px solid var(--primary);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .modal p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            background: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+
+            .game-title {
+                font-size: 1.5rem;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .card {
+                min-height: 300px;
+            }
+
+            .card-front {
+                padding: 1rem;
+            }
+
+            .card-title {
+                font-size: 1.3rem;
+            }
+
+            .card-description {
+                font-size: 1rem;
+            }
+
+            .card-example {
+                font-size: 0.9rem;
+                padding: 0.75rem;
+                max-height: 150px;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .modal h2 {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="game-title">Rust Değişkenler ve Veri Tipleri</h1>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="game-board">
+            <!-- Kartlar JavaScript ile eklenecek -->
+        </div>
+    </div>
+
+    <!-- Tebrik Modal -->
+    <div class="modal" id="congratsModal">
+        <div class="modal-content">
+            <h2>Tebrikler!</h2>
+            <p>Rust'taki tüm veri tiplerini başarıyla öğrendiniz. Artık Rust programlamada güçlü bir temele sahipsiniz!</p>
+            <button class="modal-btn" onclick="closeModal()">Tamam</button>
+        </div>
+    </div>
+
+    <script>
+        const cardData = [
+            {
+                type: 'i8',
+                title: 'i8',
+                description: '8-bit işaretli tam sayı (-128 ile 127 arası).',
+                example: `let kucuk: i8 = 127;
+let negatif: i8 = -128;
+let max_i8: i8 = i8::MAX;
+let min_i8: i8 = i8::MIN;`
+            },
+            {
+                type: 'i16',
+                title: 'i16',
+                description: '16-bit işaretli tam sayı (-32,768 ile 32,767 arası).',
+                example: `let orta: i16 = 32767;
+let negatif: i16 = -32768;
+let max_i16: i16 = i16::MAX;
+let min_i16: i16 = i16::MIN;`
+            },
+            {
+                type: 'i32',
+                title: 'i32',
+                description: '32-bit işaretli tam sayı (varsayılan).',
+                example: `let sayi: i32 = 42;
+let buyuk: i32 = 2147483647;
+let negatif: i32 = -2147483648;
+let max_i32: i32 = i32::MAX;`
+            },
+            {
+                type: 'i64',
+                title: 'i64',
+                description: '64-bit işaretli tam sayı.',
+                example: `let buyuk: i64 = 9223372036854775807;
+let negatif: i64 = -9223372036854775808;
+let max_i64: i64 = i64::MAX;
+let min_i64: i64 = i64::MIN;`
+            },
+            {
+                type: 'i128',
+                title: 'i128',
+                description: '128-bit işaretli tam sayı.',
+                example: `let cok_buyuk: i128 = 170141183460469231731687303715884105727;
+let negatif: i128 = -170141183460469231731687303715884105728;
+let max_i128: i128 = i128::MAX;`
+            },
+            {
+                type: 'u8',
+                title: 'u8',
+                description: '8-bit işaretsiz tam sayı (0 ile 255 arası).',
+                example: `let pozitif: u8 = 255;
+let min_u8: u8 = u8::MIN;
+let max_u8: u8 = u8::MAX;
+let byte: u8 = b'A';`
+            },
+            {
+                type: 'u16',
+                title: 'u16',
+                description: '16-bit işaretsiz tam sayı (0 ile 65,535 arası).',
+                example: `let pozitif: u16 = 65535;
+let min_u16: u16 = u16::MIN;
+let max_u16: u16 = u16::MAX;
+let sayi: u16 = 1000;`
+            },
+            {
+                type: 'u32',
+                title: 'u32',
+                description: '32-bit işaretsiz tam sayı.',
+                example: `let pozitif: u32 = 4294967295;
+let min_u32: u32 = u32::MIN;
+let max_u32: u32 = u32::MAX;
+let sayi: u32 = 1000000;`
+            },
+            {
+                type: 'u64',
+                title: 'u64',
+                description: '64-bit işaretsiz tam sayı.',
+                example: `let pozitif: u64 = 18446744073709551615;
+let min_u64: u64 = u64::MIN;
+let max_u64: u64 = u64::MAX;
+let buyuk: u64 = 1000000000000;`
+            },
+            {
+                type: 'u128',
+                title: 'u128',
+                description: '128-bit işaretsiz tam sayı.',
+                example: `let pozitif: u128 = 340282366920938463463374607431768211455;
+let min_u128: u128 = u128::MIN;
+let max_u128: u128 = u128::MAX;`
+            },
+            {
+                type: 'f32',
+                title: 'f32',
+                description: '32-bit ondalıklı sayı.',
+                example: `let pi: f32 = 3.14;
+let sicaklik: f32 = -5.6;
+let buyuk: f32 = 3.4e38;
+let kucuk: f32 = 1.2e-45;`
+            },
+            {
+                type: 'f64',
+                title: 'f64',
+                description: '64-bit ondalıklı sayı (varsayılan).',
+                example: `let pi: f64 = 3.14159265359;
+let sicaklik: f64 = -5.6;
+let buyuk: f64 = 1.7e308;
+let kucuk: f64 = 2.2e-308;`
+            },
+            {
+                type: 'bool',
+                title: 'bool',
+                description: 'True veya False değerleri.',
+                example: `let dogru: bool = true;
+let yanlis: bool = false;
+let sonuc: bool = 5 > 3;
+let aktif: bool = true;`
+            },
+            {
+                type: 'char',
+                title: 'char',
+                description: 'Unicode karakter (32-bit).',
+                example: `let harf: char = 'A';
+let sembol: char = '€';
+let unicode: char = '\\u{1F600}';
+let emoji: char = '😀';`
+            },
+            {
+                type: 'String',
+                title: 'String',
+                description: 'Dinamik metin.',
+                example: `let isim: String = String::from("Ahmet");
+let metin: String = "Merhaba Dünya!".to_string();
+let uzun_metin: String = String::from("Çok satırlı metin");
+let bos: String = String::new();`
+            },
+            {
+                type: 'str',
+                title: 'str',
+                description: 'String slice (referans).',
+                example: `let metin: &str = "Merhaba Dünya!";
+let isim: &str = "Ahmet";
+let bos: &str = "";
+let uzun: &str = "Çok uzun metin";`
+            },
+            {
+                type: 'array',
+                title: 'Array',
+                description: 'Sabit boyutlu dizi.',
+                example: `let sayilar: [i32; 5] = [1, 2, 3, 4, 5];
+let bos: [i32; 3] = [0; 3];
+let renkler: [&str; 3] = ["kırmızı", "mavi", "yeşil"];
+let ilk = sayilar[0];`
+            },
+            {
+                type: 'vector',
+                title: 'Vector',
+                description: 'Dinamik boyutlu dizi.',
+                example: `let mut sayilar: Vec<i32> = vec![1, 2, 3, 4, 5];
+sayilar.push(6);
+sayilar.pop();
+let bos: Vec<i32> = Vec::new();
+let kapasite: Vec<i32> = Vec::with_capacity(10);`
+            },
+            {
+                type: 'tuple',
+                title: 'Tuple',
+                description: 'Farklı tiplerde elemanları tutan yapı.',
+                example: `let kullanici: (String, i32, bool) = ("Ahmet".to_string(), 25, true);
+let renk: (u8, u8, u8) = (255, 0, 0);
+let (ad, yas, aktif) = kullanici;
+let ilk = kullanici.0;`
+            },
+            {
+                type: 'option',
+                title: 'Option',
+                description: 'Değer olabilir veya olmayabilir.',
+                example: `let deger: Option<i32> = Some(42);
+let bos: Option<i32> = None;
+let string_opt: Option<String> = Some("Merhaba".to_string());
+
+match deger {
+    Some(x) => println!("Değer: {}", x),
+    None => println!("Değer yok"),
+}`
+            },
+            {
+                type: 'result',
+                title: 'Result',
+                description: 'Başarılı veya hatalı sonuç.',
+                example: `let sonuc: Result<i32, String> = Ok(42);
+let hata: Result<i32, String> = Err("Hata oluştu".to_string());
+
+match sonuc {
+    Ok(value) => println!("Başarılı: {}", value),
+    Err(e) => println!("Hata: {}", e),
+}`
+            },
+            {
+                type: 'reference',
+                title: 'Reference',
+                description: 'Değişken referansı.',
+                example: `let sayi = 42;
+let ref_sayi: &i32 = &sayi;
+let ref_mut: &mut i32 = &mut sayi;
+
+fn topla(a: &i32, b: &i32) -> i32 {
+    a + b
+}`
+            },
+            {
+                type: 'slice',
+                title: 'Slice',
+                description: 'Dizi parçası referansı.',
+                example: `let sayilar = [1, 2, 3, 4, 5];
+let slice: &[i32] = &sayilar[1..4];
+let tam_slice: &[i32] = &sayilar[..];
+
+fn yazdir(slice: &[i32]) {
+    for &sayi in slice {
+        println!("{}", sayi);
+    }
+}`
+            }
+        ];
+
+        let flippedCards = 0;
+
+        function createCards() {
+            const gameBoard = document.querySelector('.game-board');
+            cardData.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3 class="card-title">${card.title}</h3>
+                            <p class="card-description">${card.description}</p>
+                            <pre class="card-example">${card.example}</pre>
+                        </div>
+                        <div class="card-back">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                `;
+
+                cardElement.addEventListener('click', () => flipCard(cardElement));
+                gameBoard.appendChild(cardElement);
+            });
+        }
+
+        function flipCard(cardElement) {
+            if (!cardElement.classList.contains('flipped')) {
+                cardElement.classList.add('flipped');
+                flippedCards++;
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progress = (flippedCards / cardData.length) * 100;
+            document.querySelector('.progress-fill').style.width = `${progress}%`;
+
+            if (flippedCards === cardData.length) {
+                setTimeout(showCongratsModal, 500);
+            }
+        }
+
+        function showCongratsModal() {
+            document.getElementById('congratsModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('congratsModal').style.display = 'none';
+        }
+
+        // Oyunu başlat
+        document.addEventListener('DOMContentLoaded', createCards);
+    </script>
+</body>
+</html>
+
+

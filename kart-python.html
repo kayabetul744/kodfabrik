@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Değişkenler ve Veri Tipleri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #d97706;
+            --accent: #8b5cf6;
+            --dark: #eff1f6;
+            --darker: #020617;
+            --light: #f4f4f5;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(71, 85, 105, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: var(--light);
+            min-height: 100vh;
+            /* Modern, Java renklerine uygun arka plan */
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(55, 118, 171, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(248, 152, 32, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 60% 10%, rgba(237, 139, 0, 0.12) 0%, transparent 40%),
+                linear-gradient(120deg, #3776ab 0%, #f8fafc 60%, #ffd43b 100%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .game-title {
+            text-align: center;
+            margin: 2rem 0;
+            font-size: 2rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            aspect-ratio: 4/5;
+            perspective: 1000px;
+            cursor: pointer;
+            min-height: 350px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card-front {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            transform: rotateY(180deg);
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .card-description {
+            font-size: 1.1rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+
+        .card-example {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            text-align: left;
+            width: 100%;
+            font-size: 1rem;
+            white-space: pre;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .progress-bar {
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 9999px;
+            height: 10px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            border: 2px solid var(--primary);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .modal p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            background: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+
+            .game-title {
+                font-size: 1.5rem;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .card {
+                min-height: 300px;
+            }
+
+            .card-front {
+                padding: 1rem;
+            }
+
+            .card-title {
+                font-size: 1.3rem;
+            }
+
+            .card-description {
+                font-size: 1rem;
+            }
+
+            .card-example {
+                font-size: 0.9rem;
+                padding: 0.75rem;
+                max-height: 150px;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .modal h2 {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="game-title">Python Değişkenler ve Veri Tipleri</h1>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="game-board">
+            <!-- Kartlar JavaScript ile eklenecek -->
+        </div>
+    </div>
+
+    <!-- Tebrik Modal -->
+    <div class="modal" id="congratsModal">
+        <div class="modal-content">
+            <h2>Tebrikler!</h2>
+            <p>Python'daki tüm veri tiplerini başarıyla öğrendiniz. Artık Python programlamada güçlü bir temele sahipsiniz!</p>
+            <button class="modal-btn" onclick="closeModal()">Tamam</button>
+        </div>
+    </div>
+
+    <script>
+        const cardData = [
+            {
+                type: 'str',
+                title: 'String (str)',
+                description: 'Metinsel verileri tutmak için kullanılır.',
+                example: `isim = "Ahmet"
+metin = 'Merhaba Dünya!'
+uzun_metin = """Çok satırlı
+metin yazabilirsiniz."""`
+            },
+            {
+                type: 'int',
+                title: 'Integer (int)',
+                description: 'Tam sayıları tutmak için kullanılır.',
+                example: `yas = 25
+sayi = -10
+buyuk_sayi = 1_000_000  # Alt çizgi ile okunabilirlik`
+            },
+            {
+                type: 'float',
+                title: 'Float (Ondalıklı)',
+                description: 'Ondalıklı sayıları tutmak için kullanılır.',
+                example: `pi = 3.14
+sicaklik = -5.6
+bilimsel = 2.5e-3  # Bilimsel gösterim`
+            },
+            {
+                type: 'complex',
+                title: 'Complex (Karmaşık)',
+                description: 'Karmaşık sayıları tutmak için kullanılır.',
+                example: `z1 = 2 + 3j  # j ile sanal kısım belirtilir
+z2 = complex(2, 3)  # complex() ile oluşturma
+print(z1.real)  # Gerçel kısım: 2.0
+print(z1.imag)  # Sanal kısım: 3.0`
+            },
+            {
+                type: 'list',
+                title: 'List (Liste)',
+                description: 'Sıralı ve değiştirilebilir veri koleksiyonudur.',
+                example: `renkler = ["kırmızı", "mavi", "yeşil"]
+sayilar = [1, 2, 3]
+karisik = [1, "elma", True, 3.14]  # Farklı tipler
+liste2 = list()  # Boş liste oluşturma`
+            },
+            {
+                type: 'tuple',
+                title: 'Tuple (Demet)',
+                description: 'Değiştirilemez sıralı veri koleksiyonudur.',
+                example: `koordinat = (40.5, 29.2)
+renkler = ("kırmızı", "mavi")
+tekli = (5,)  # Tek elemanlı tuple
+demet = tuple()  # Boş demet`
+            },
+            {
+                type: 'set',
+                title: 'Set (Küme)',
+                description: 'Benzersiz elemanları tutan değiştirilebilir koleksiyondur.',
+                example: `renkler = {"kırmızı", "mavi", "yeşil"}
+sayilar = {1, 2, 3, 2}  # Tekrar eden 2 bir kez alınır
+bos_kume = set()  # Boş küme
+# Küme işlemleri
+kume1 = {1, 2, 3}
+kume2 = {3, 4, 5}
+kesisim = kume1 & kume2  # {3}`
+            },
+            {
+                type: 'frozenset',
+                title: 'Frozenset (Dondurulmuş Küme)',
+                description: 'Değiştirilemez küme tipidir.',
+                example: `sayilar = frozenset([1, 2, 3])
+# sayilar.add(4)  # Hata verir
+# sayilar.remove(1)  # Hata verir
+# Küme işlemleri yapılabilir
+kume = {1, 2, 3}
+donmus = frozenset([2, 3, 4])
+kesisim = kume & donmus  # {2, 3}`
+            },
+            {
+                type: 'dict',
+                title: 'Dictionary (Sözlük)',
+                description: 'Anahtar-değer çiftlerini tutan veri tipidir.',
+                example: `kullanici = {
+    "ad": "Ayşe",
+    "yas": 30,
+    "aktif": True
+}
+bos_sozluk = dict()  # Boş sözlük
+# Erişim ve değiştirme
+print(kullanici["ad"])  # Ayşe
+kullanici["yas"] = 31`
+            },
+            {
+                type: 'bool',
+                title: 'Boolean (bool)',
+                description: 'True veya False değerlerini tutar.',
+                example: `dogru_mu = True
+yanlis_mi = False
+sonuc = 5 > 3  # True
+# bool() dönüşümleri
+print(bool(0))  # False
+print(bool(1))  # True
+print(bool(""))  # False
+print(bool("abc"))  # True`
+            },
+            {
+                type: 'bytes',
+                title: 'Bytes',
+                description: 'Değiştirilemez bayt dizisidir.',
+                example: `veri = b"Merhaba"
+bayt = bytes([65, 66, 67])  # ABC
+# Unicode dönüşümü
+metin = "Türkçe"
+bayt = metin.encode('utf-8')
+tekrar = bayt.decode('utf-8')`
+            },
+            {
+                type: 'bytearray',
+                title: 'Bytearray',
+                description: 'Değiştirilebilir bayt dizisidir.',
+                example: `dizi = bytearray([65, 66, 67])
+dizi[0] = 68  # 'A' yerine 'D'
+# Bayt işlemleri
+dizi.append(69)  # 'E' ekleme
+dizi.extend([70, 71])  # 'F', 'G' ekleme`
+            },
+            {
+                type: 'range',
+                title: 'Range',
+                description: 'Sayı dizisi oluşturmak için kullanılır.',
+                example: `sayilar = range(5)  # 0,1,2,3,4
+aralik = range(2, 8)  # 2,3,4,5,6,7
+adimli = range(0, 10, 2)  # 0,2,4,6,8
+# Liste dönüşümü
+liste = list(range(5))`
+            },
+            {
+                type: 'none',
+                title: 'None',
+                description: 'Değer atanmamış durumu belirtir.',
+                example: `deger = None
+if deger is None:
+    print("Değer atanmamış")
+# Fonksiyon dönüşlerinde
+def islem():
+    return None  # veya sadece return`
+            }
+        ];
+
+        let flippedCards = 0;
+
+        function createCards() {
+            const gameBoard = document.querySelector('.game-board');
+            cardData.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3 class="card-title">${card.title}</h3>
+                            <p class="card-description">${card.description}</p>
+                            <pre class="card-example">${card.example}</pre>
+                        </div>
+                        <div class="card-back">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                `;
+
+                cardElement.addEventListener('click', () => flipCard(cardElement));
+                gameBoard.appendChild(cardElement);
+            });
+        }
+
+        function flipCard(cardElement) {
+            if (!cardElement.classList.contains('flipped')) {
+                cardElement.classList.add('flipped');
+                flippedCards++;
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progress = (flippedCards / cardData.length) * 100;
+            document.querySelector('.progress-fill').style.width = `${progress}%`;
+
+            if (flippedCards === cardData.length) {
+                setTimeout(showCongratsModal, 500);
+            }
+        }
+
+        function showCongratsModal() {
+            document.getElementById('congratsModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('congratsModal').style.display = 'none';
+        }
+
+        // Oyunu başlat
+        document.addEventListener('DOMContentLoaded', createCards);
+    </script>
+</body>
+</html>

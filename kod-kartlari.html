@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programlama Dilleri | KODFABRİK</title>
+    <meta name="description" content="15 popüler programlama dilini öğrenin: Python, JavaScript, Java, C++, C#, PHP, Ruby, Go, Swift, Kotlin, Rust, TypeScript, Dart, Scala, R">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-section {
+            padding: 100px 0 50px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .language-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+        }
+
+        .language-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            border-color: #667eea;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .language-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .language-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-right: 1rem;
+        }
+
+        .language-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .language-subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0;
+        }
+
+        .language-description {
+            margin-bottom: 1.5rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .language-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .language-features li {
+            padding: 0.3rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .language-features li:before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .language-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .learn-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .learn-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50px;
+            padding: 0.8rem 1.5rem;
+            color: #667eea;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        /* Language specific colors */
+        .python { background: linear-gradient(135deg, #3776ab, #ffd43b); }
+        .javascript { background: linear-gradient(135deg, #f7df1e, #f0db4f); }
+        .java { background: linear-gradient(135deg, #ed8b00, #5382a1); }
+        .cpp { background: linear-gradient(135deg, #00599c, #004482); }
+        .csharp { background: linear-gradient(135deg, #239120, #68217a); }
+        .php { background: linear-gradient(135deg, #777bb4, #8892bf); }
+        .ruby { background: linear-gradient(135deg, #cc342d, #a91401); }
+        .go { background: linear-gradient(135deg, #00add8, #007d9c); }
+        .swift { background: linear-gradient(135deg, #fa7343, #ff5722); }
+        .kotlin { background: linear-gradient(135deg, #7f52ff, #0095d5); }
+        .rust { background: linear-gradient(135deg, #dea584, #ce422b); }
+        .typescript { background: linear-gradient(135deg, #3178c6, #235a97); }
+        .dart { background: linear-gradient(135deg, #0175c2, #13b9fd); }
+        .scala { background: linear-gradient(135deg, #dc322f, #df3e3e); }
+        .r { background: linear-gradient(135deg, #276dc3, #1e5094); }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .languages-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .language-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">
+        <i class="fas fa-arrow-left me-2"></i>Ana Sayfaya Dön
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Programlama Dilleri</h1>
+            <p class="hero-subtitle">15 popüler programlama dilini keşfedin ve öğrenmeye başlayın</p>
+        </div>
+    </section>
+
+    <!-- Languages Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="languages-grid">
+                <!-- Python -->
+                <a href="kart-python.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon python">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">Python</h3>
+                            <p class="language-subtitle">Basit ve Güçlü</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Veri bilimi, yapay zeka ve web geliştirme için en popüler dil. Öğrenmesi kolay, güçlü kütüphanelere sahip.
+                    </p>
+                    <ul class="language-features">
+                        <li>Veri analizi ve makine öğrenmesi</li>
+                        <li>Web geliştirme (Django, Flask)</li>
+                        <li>Otomasyon ve script yazma</li>
+                        <li>Bilimsel hesaplama</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">1.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Kolay</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Yüksek</div>
+                            <div class="stat-label">Maaş</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">Python Öğrenmeye Başla</div>
+                </a>
+
+                <!-- JavaScript -->
+                <a href="kart-javascript.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon javascript">
+                            <i class="fab fa-js-square"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">JavaScript</h3>
+                            <p class="language-subtitle">Web'in Dili</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Modern web geliştirmenin temel taşı. Hem frontend hem backend geliştirme için kullanılır.
+                    </p>
+                    <ul class="language-features">
+                        <li>İnteraktif web siteleri</li>
+                        <li>Node.js ile backend geliştirme</li>
+                        <li>React, Vue, Angular frameworkleri</li>
+                        <li>Mobil uygulama geliştirme</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">2.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Orta</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Yüksek</div>
+                            <div class="stat-label">İş İmkanı</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">JavaScript Öğrenmeye Başla</div>
+                </a>
+
+                <!-- Java -->
+                <a href="kart-java.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon java">
+                            <i class="fab fa-java"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">Java</h3>
+                            <p class="language-subtitle">Kurumsal Çözümler</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Büyük ölçekli kurumsal uygulamalar için tercih edilen güçlü ve güvenli programlama dili.
+                    </p>
+                    <ul class="language-features">
+                        <li>Kurumsal web uygulamaları</li>
+                        <li>Android mobil geliştirme</li>
+                        <li>Büyük veri işleme</li>
+                        <li>Mikroservis mimarileri</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">3.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Orta</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Çok Yüksek</div>
+                            <div class="stat-label">Maaş</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">Java Öğrenmeye Başla</div>
+                </a>
+
+                <!-- C++ -->
+                <a href="kart-cpp.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon cpp">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">C++</h3>
+                            <p class="language-subtitle">Performans Odaklı</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Yüksek performans gerektiren uygulamalar için ideal. Sistem programlama ve oyun geliştirmede standart.
+                    </p>
+                    <ul class="language-features">
+                        <li>Oyun geliştirme</li>
+                        <li>Sistem programlama</li>
+                        <li>Gömülü sistemler</li>
+                        <li>Yüksek performanslı uygulamalar</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">4.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Zor</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Yüksek</div>
+                            <div class="stat-label">Maaş</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">C++ Öğrenmeye Başla</div>
+                </a>
+
+                <!-- C# -->
+                <a href="kart-csharp.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon csharp">
+                            <i class="fas fa-hashtag"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">C#</h3>
+                            <p class="language-subtitle">Microsoft Ekosistemi</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Microsoft teknolojileri ile modern uygulamalar geliştirmek için güçlü ve esnek programlama dili.
+                    </p>
+                    <ul class="language-features">
+                        <li>Windows uygulamaları</li>
+                        <li>Web API geliştirme (.NET)</li>
+                        <li>Oyun geliştirme (Unity)</li>
+                        <li>Bulut uygulamaları (Azure)</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">5.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Orta</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Yüksek</div>
+                            <div class="stat-label">İş İmkanı</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">C# Öğrenmeye Başla</div>
+                </a>
+
+                <!-- PHP -->
+                <a href="kart-php.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon php">
+                            <i class="fab fa-php"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">PHP</h3>
+                            <p class="language-subtitle">Web Geliştirme</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Web geliştirme için özel olarak tasarlanmış, öğrenmesi kolay ve yaygın kullanılan sunucu tarafı dili.
+                    </p>
+                    <ul class="language-features">
+                        <li>Dinamik web siteleri</li>
+                        <li>WordPress, Laravel frameworkleri</li>
+                        <li>E-ticaret uygulamaları</li>
+                        <li>Veritabanı entegrasyonu</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">6.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Kolay</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Orta</div>
+                            <div class="stat-label">Maaş</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">PHP Öğrenmeye Başla</div>
+                </a>
+
+                <!-- Ruby -->
+                <a href="kart-ruby.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon ruby">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">Ruby</h3>
+                            <p class="language-subtitle">Geliştirici Dostu</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Basit sözdizimi ve güçlü frameworkleri ile hızlı web uygulaması geliştirme için ideal dil.
+                    </p>
+                    <ul class="language-features">
+                        <li>Ruby on Rails web framework</li>
+                        <li>Hızlı prototipleme</li>
+                        <li>Startup projeleri</li>
+                        <li>API geliştirme</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">15.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Kolay</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Yüksek</div>
+                            <div class="stat-label">Maaş</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">Ruby Öğrenmeye Başla</div>
+                </a>
+
+                <!-- Go -->
+                <a href="kart-go.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon go">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">Go</h3>
+                            <p class="language-subtitle">Google'ın Dili</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Google tarafından geliştirilen, basit ve hızlı. Bulut uygulamaları ve mikroservisler için ideal.
+                    </p>
+                    <ul class="language-features">
+                        <li>Mikroservis mimarileri</li>
+                        <li>Bulut uygulamaları</li>
+                        <li>Network programlama</li>
+                        <li>DevOps araçları</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">12.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Orta</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Çok Yüksek</div>
+                            <div class="stat-label">Maaş</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">Go Öğrenmeye Başla</div>
+                </a>
+
+                <!-- Swift -->
+                <a href="kart-swift.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon swift">
+                            <i class="fab fa-swift"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">Swift</h3>
+                            <p class="language-subtitle">Apple Ekosistemi</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Apple tarafından geliştirilen modern dil. iOS, macOS ve Apple platformları için uygulama geliştirme.
+                    </p>
+                    <ul class="language-features">
+                        <li>iOS mobil uygulamaları</li>
+                        <li>macOS masaüstü uygulamaları</li>
+                        <li>watchOS ve tvOS uygulamaları</li>
+                        <li>SwiftUI ile modern arayüzler</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">9.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Orta</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Çok Yüksek</div>
+                            <div class="stat-label">Maaş</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">Swift Öğrenmeye Başla</div>
+                </a>
+
+                <!-- Kotlin -->
+                <a href="kart-kotlin.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon kotlin">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">Kotlin</h3>
+                            <p class="language-subtitle">Modern Android</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        JetBrains tarafından geliştirilen modern dil. Android geliştirme için Google'ın tercih ettiği dil.
+                    </p>
+                    <ul class="language-features">
+                        <li>Android mobil geliştirme</li>
+                        <li>Multiplatform uygulamalar</li>
+                        <li>Java ile %100 uyumluluk</li>
+                        <li>Server-side geliştirme</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">14.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Orta</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Yüksek</div>
+                            <div class="stat-label">Maaş</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">Kotlin Öğrenmeye Başla</div>
+                </a>
+
+                <!-- Rust -->
+                <a href="kart-rust.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon rust">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">Rust</h3>
+                            <p class="language-subtitle">Güvenli Sistem</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Bellek güvenliği ve yüksek performansa odaklanan modern sistem programlama dili.
+                    </p>
+                    <ul class="language-features">
+                        <li>Sistem programlama</li>
+                        <li>Web assembly uygulamaları</li>
+                        <li>Blockchain geliştirme</li>
+                        <li>Oyun motorları</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">18.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Zor</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Çok Yüksek</div>
+                            <div class="stat-label">Maaş</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">Rust Öğrenmeye Başla</div>
+                </a>
+
+                <!-- TypeScript -->
+                <a href="kart-typescript.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon typescript">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">TypeScript</h3>
+                            <p class="language-subtitle">Tipli JavaScript</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Microsoft tarafından geliştirilen, JavaScript'e tip güvenliği ekleyen modern programlama dili.
+                    </p>
+                    <ul class="language-features">
+                        <li>Büyük ölçekli web uygulamaları</li>
+                        <li>React, Angular, Vue projeleri</li>
+                        <li>Node.js backend geliştirme</li>
+                        <li>Tip güvenliği ve IntelliSense</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">7.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Orta</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Yüksek</div>
+                            <div class="stat-label">İş İmkanı</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">TypeScript Öğrenmeye Başla</div>
+                </a>
+
+                <!-- Dart -->
+                <a href="kart-dart.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon dart">
+                            <i class="fas fa-dart-board"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">Dart</h3>
+                            <p class="language-subtitle">Flutter Dili</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Google tarafından geliştirilen, Flutter framework'ü ile çoklu platform mobil uygulamalar için kullanılan dil.
+                    </p>
+                    <ul class="language-features">
+                        <li>Flutter mobil uygulamaları</li>
+                        <li>Cross-platform geliştirme</li>
+                        <li>Web uygulamaları</li>
+                        <li>Masaüstü uygulamaları</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">20.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Kolay</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Yüksek</div>
+                            <div class="stat-label">Gelecek</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">Dart Öğrenmeye Başla</div>
+                </a>
+
+                <!-- Scala -->
+                <a href="kart-scala.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon scala">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">Scala</h3>
+                            <p class="language-subtitle">Fonksiyonel Programlama</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        Object-oriented ve functional programlamayı birleştiren, büyük veri işleme için popüler olan dil.
+                    </p>
+                    <ul class="language-features">
+                        <li>Big Data işleme (Apache Spark)</li>
+                        <li>Fonksiyonel programlama</li>
+                        <li>JVM tabanlı uygulamalar</li>
+                        <li>Akka framework ile actor modeli</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">22.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Zor</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Çok Yüksek</div>
+                            <div class="stat-label">Maaş</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">Scala Öğrenmeye Başla</div>
+                </a>
+
+                <!-- R -->
+                <a href="kart-r.html" class="language-card">
+                    <div class="language-header">
+                        <div class="language-icon r">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h3 class="language-title">R</h3>
+                            <p class="language-subtitle">İstatistik ve Analiz</p>
+                        </div>
+                    </div>
+                    <p class="language-description">
+                        İstatistik, veri analizi ve veri görselleştirme için özel olarak tasarlanmış güçlü programlama dili.
+                    </p>
+                    <ul class="language-features">
+                        <li>İstatistiksel analiz</li>
+                        <li>Veri görselleştirme</li>
+                        <li>Makine öğrenmesi</li>
+                        <li>Biyoinformatik</li>
+                    </ul>
+                    <div class="language-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">16.</div>
+                            <div class="stat-label">Popülerlik</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Orta</div>
+                            <div class="stat-label">Öğrenme</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Yüksek</div>
+                            <div class="stat-label">Araştırma</div>
+                        </div>
+                    </div>
+                    <div class="learn-btn">R Öğrenmeye Başla</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

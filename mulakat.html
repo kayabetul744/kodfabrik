@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mülakat Simülasyonu | KODFABRİK</title>
+  <meta name="description" content="Gerçekçi yazılım mülakatı simülasyonu ile kendini test et!">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #2563eb;
+      --secondary-color: #1e40af;
+      --accent-color: #3b82f6;
+      --success-color: #10b981;
+      --warning-color: #f59e0b;
+      --danger-color: #ef4444;
+      --dark-color: #1f2937;
+      --light-color: #f8fafc;
+      --text-primary: #111827;
+      --text-secondary: #6b7280;
+      --border-color: #e5e7eb;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light-color);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+    .sim-main-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 32px rgba(37,99,235,0.08);
+      border: 1px solid var(--border-color);
+      padding: 2.2rem 1.5rem 1.5rem 1.5rem;
+      max-width: 480px;
+      margin: 2.5rem auto 2rem auto;
+      position: relative;
+      animation: fadeIn 0.7s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: none; }
+    }
+    .btn-main {
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 2px 12px rgba(37,99,235,0.13);
+    }
+    .btn-main:hover, .btn-main:focus {
+      background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+      color: #fff;
+      transform: translateY(-2px) scale(1.03);
+    }
+    .progress {
+      height: 8px;
+      background: var(--light-color);
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .progress-bar {
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+      transition: width 0.5s;
+    }
+    .fade-anim {
+      animation: fadeIn 0.5s;
+    }
+    .ai-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: #fff;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 12px rgba(37,99,235,0.18);
+    }
+    .question-card {
+      background: var(--light-color);
+      border-radius: 14px;
+      padding: 1.2rem 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(37,99,235,0.07);
+      min-height: 70px;
+      display: flex; align-items: center;
+    }
+    .timer {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .form-select, .form-control {
+      background: #fff;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+    .form-select:focus, .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.13);
+    }
+    .result-card {
+      background: var(--light-color);
+      border-radius: 14px;
+      padding: 1.5rem 1rem;
+      margin-bottom: 1.2rem;
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(37,99,235,0.07);
+    }
+    .recommendation {
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      margin-bottom: 0.7rem;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+    @media (max-width: 600px) {
+      .sim-main-card { padding: 1.2rem 0.5rem; margin: 1.2rem 0.2rem; }
+      .ai-avatar { width: 48px; height: 48px; font-size: 1.3rem; }
+      .question-card, .result-card { font-size: 1rem; padding: 1rem 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-code me-2"></i>KODFABRİK
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+          <li class="nav-item"><a class="nav-link" href="oyunlastirilmis-ogrenme.html">Oyunlaştırılmış Öğrenme</a></li>
+          <li class="nav-item"><a class="nav-link" href="gercek-proje-deneyimleri.html">Gerçek Proje Deneyimleri</a></li>
+          <li class="nav-item"><a class="nav-link" href="pomodoro.html">Pomodoro</a></li>
+          <li class="nav-item"><a class="nav-link" href="bloglar.html">Bloglar</a></li>
+          <li class="nav-item"><a class="nav-link" href="sss.html">SSS</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="sim-main-card mt-5" id="app">
+      <!-- Dynamic content will be injected here -->
+    </div>
+  </div>
+
+  <script>
+    // --- Soru Havuzu ---
+    const QUESTION_POOL = [
+      // Frontend
+      { q: "React'ta state yönetimi için hangi yöntemleri kullanırsın?", type: 'teknik', level: 'junior', pos: 'Frontend Developer', rec: 'Context API, Redux, MobX gibi yöntemlerden bahsedebilirdin.' },
+      { q: "CSS performansını artırmak için neler yaparsın?", type: 'teknik', level: 'mid', pos: 'Frontend Developer', rec: 'CSS minify, critical CSS, lazy load gibi teknikler örnek verilebilirdi.' },
+      { q: "Bir UI kütüphanesi seçerken nelere dikkat edersin?", type: 'teknik', level: 'senior', pos: 'Frontend Developer', rec: 'Topluluk desteği, dokümantasyon, esneklik gibi kriterler önemli.' },
+      { q: "Bir takımda frontend kod standartlarını nasıl sağlarsın?", type: 'davranissal', level: 'mid', pos: 'Frontend Developer', rec: 'Lint araçları, code review, dokümantasyon ile standartlar korunabilir.' },
+      // Backend
+      { q: "Bir REST API tasarlarken nelere dikkat edersin?", type: 'teknik', level: 'junior', pos: 'Backend Developer', rec: 'Endpoint isimlendirme, status code kullanımı, güvenlik gibi konulara değinilebilirdi.' },
+      { q: "Veritabanı optimizasyonu için hangi teknikleri uygularsın?", type: 'teknik', level: 'mid', pos: 'Backend Developer', rec: 'Index, query optimizasyonu, cache kullanımı gibi.' },
+      { q: "Mikroservis mimarisinin avantajları ve zorlukları nelerdir?", type: 'teknik', level: 'senior', pos: 'Backend Developer', rec: 'Bağımsız dağıtım, ölçeklenebilirlik avantaj; servisler arası iletişim zorluk olabilir.' },
+      { q: "Takımda bir hata olduğunda nasıl yaklaşırsın?", type: 'davranissal', level: 'mid', pos: 'Backend Developer', rec: 'Çözüm odaklı yaklaşım, root cause analizi, iletişim önemli.' },
+      // Full Stack
+      { q: "Bir projede hem frontend hem backend geliştirdin mi? Zorlukları nelerdi?", type: 'davranissal', level: 'senior', pos: 'Full Stack', rec: 'Zaman yönetimi, farklı teknolojiler arası geçiş, iletişim.' },
+      { q: "JWT nedir ve nasıl çalışır?", type: 'teknik', level: 'mid', pos: 'Full Stack', rec: 'JSON Web Token, kimlik doğrulama için kullanılır.' },
+      { q: "Bir algoritma sorusu: Bir dizideki tekrar eden ilk elemanı bulun.", type: 'algoritma', level: 'junior', pos: 'Full Stack', rec: 'HashSet veya Map kullanarak çözümünü anlatabilirdin.' },
+      // Data Analyst
+      { q: "Veri temizleme (data cleaning) nedir?", type: 'teknik', level: 'junior', pos: 'Data Analyst', rec: 'Eksik/veri hatalarını düzeltme, aykırı değerleri ele alma.' },
+      { q: "Bir veri görselleştirme aracı seçerken nelere dikkat edersin?", type: 'teknik', level: 'mid', pos: 'Data Analyst', rec: 'Kullanım kolaylığı, entegrasyon, topluluk desteği.' },
+      { q: "Bir analiz sonucunu teknik olmayan birine nasıl anlatırsın?", type: 'davranissal', level: 'senior', pos: 'Data Analyst', rec: 'Basit dil, görsel örnekler, hikayeleştirme.' },
+      // Genel algoritma
+      { q: "Bir algoritma sorusu: Bir stringin palindrom olup olmadığını kontrol eden fonksiyon yazınız.", type: 'algoritma', level: 'mid', pos: 'Frontend Developer', rec: 'Çözümde iki uçtan kontrol veya reverse string kullanılabilirdi.' },
+      { q: "Bir algoritma sorusu: Bir sayının asal olup olmadığını kontrol eden fonksiyon yazınız.", type: 'algoritma', level: 'mid', pos: 'Backend Developer', rec: 'Döngüyle bölen kontrolü, köke kadar kontrol gibi yöntemler anlatılabilirdi.' }
+    ];
+    const RESOURCES = [
+      { name: 'MDN Web Docs', url: 'https://developer.mozilla.org/' },
+      { name: 'LeetCode', url: 'https://leetcode.com/' },
+      { name: 'YouTube - Mülakat Hazırlık', url: 'https://www.youtube.com/results?search_query=software+interview+tips' }
+    ];
+    // --- State ---
+    let state = {
+      step: 0, // 0: giriş, 1: seçim, 2: simülasyon, 3: sonuç
+      selections: {},
+      questions: [],
+      current: 0,
+      answers: [],
+      times: [],
+      timer: null,
+      timeLeft: 120,
+      startedAt: null
+    };
+    // --- UI Render ---
+    function render() {
+      const app = document.getElementById('app');
+      app.innerHTML = '';
+      if (state.step === 0) {
+        app.innerHTML = `
+          <div class="text-center fade-anim">
+            <div class="ai-avatar mx-auto mb-2"><i class="fas fa-robot"></i></div>
+            <h2 class="fw-bold mb-2">Mülakat Simülasyonuna Hoş Geldin!</h2>
+            <p class="mb-4 text-secondary">Bu simülasyon seni gerçek bir yazılım mülakatına hazırlar.</p>
+            <button class="btn btn-main w-100" onclick="nextStep()">Mülakat Simülasyonuna Başla</button>
+          </div>
+        `;
+      } else if (state.step === 1) {
+        app.innerHTML = `
+          <div class="fade-anim">
+            <h4 class="fw-bold mb-3 text-center">Kendini Tanıt</h4>
+            <div class="mb-3">
+              <label class="form-label">Pozisyon Seçimi</label>
+              <select class="form-select" id="posSel">
+                <option>Frontend Developer</option>
+                <option>Backend Developer</option>
+                <option>Full Stack</option>
+                <option>Data Analyst</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Zorluk Seviyesi</label>
+              <select class="form-select" id="levelSel">
+                <option>Junior</option>
+                <option>Mid</option>
+                <option>Senior</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Mülakat Türü</label>
+              <select class="form-select" id="typeSel">
+                <option>teknik</option>
+                <option>davranissal</option>
+                <option>algoritma</option>
+              </select>
+            </div>
+            <button class="btn btn-main w-100 mt-2" onclick="saveSelections()">Devam Et</button>
+          </div>
+        `;
+      } else if (state.step === 2) {
+        // Progress bar
+        const progress = Math.round((state.current) / state.questions.length * 100);
+        // Soru
+        const q = state.questions[state.current];
+        app.innerHTML = `
+          <div class="fade-anim">
+            <div class="progress mb-3">
+              <div class="progress-bar" style="width:${progress}%;"></div>
+            </div>
+            <div class="ai-avatar mx-auto mb-2"><i class="fas fa-user-tie"></i></div>
+            <div class="question-card mb-2">
+              <i class="fas fa-comment-dots me-2"></i>
+              <span>${q.q}</span>
+            </div>
+            <div class="timer mb-2"><i class="fas fa-hourglass-half"></i> <span id="timer">${formatTime(state.timeLeft)}</span></div>
+            <textarea class="form-control mb-2" id="answerInput" rows="3" placeholder="Yanıtını buraya yaz..."></textarea>
+            <button class="btn btn-main w-100" onclick="submitAnswer()">Yanıtı Gönder</button>
+          </div>
+        `;
+        startTimer();
+      } else if (state.step === 3) {
+        // Değerlendirme
+        const answered = state.answers.length;
+        const avgTime = state.times.length ? Math.round(state.times.reduce((a,b)=>a+b,0)/state.times.length) : 0;
+        app.innerHTML = `
+          <div class="fade-anim text-center">
+            <div class="ai-avatar mx-auto mb-2"><i class="fas fa-award"></i></div>
+            <h3 class="fw-bold mb-2">Simülasyon Tamamlandı!</h3>
+            <div class="result-card mb-3">
+              <div><b>Yanıtlanan Soru:</b> ${answered} / ${state.questions.length}</div>
+              <div><b>Ortalama Yanıt Süresi:</b> ${formatTime(avgTime)}</div>
+            </div>
+            <h5 class="mb-2">Tavsiyeler</h5>
+            <div class="text-start mb-3">
+              ${state.answers.map((a,i)=>`<div class="recommendation"><b>Soru:</b> ${state.questions[i].q}<br><b>Not:</b> ${state.questions[i].rec}</div>`).join('')}
+            </div>
+            <h5 class="mb-2">Kaynaklar</h5>
+            <div class="mb-3">
+              ${RESOURCES.map(r=>`<a href="${r.url}" target="_blank" class="btn btn-outline-primary btn-sm m-1">${r.name}</a>`).join('')}
+            </div>
+            <button class="btn btn-main w-100 mt-2" onclick="restart()">Tekrar Dene</button>
+          </div>
+        `;
+      }
+    }
+    function nextStep() {
+      state.step++;
+      render();
+    }
+    function saveSelections() {
+      state.selections = {
+        pos: document.getElementById('posSel').value,
+        level: document.getElementById('levelSel').value,
+        type: document.getElementById('typeSel').value
+      };
+      // Soru havuzundan filtrele ve rastgele 5 soru seç
+      const filtered = QUESTION_POOL.filter(q =>
+        q.pos === state.selections.pos &&
+        q.level.toLowerCase() === state.selections.level.toLowerCase() &&
+        q.type === state.selections.type
+      );
+      // Eğer az soru varsa, pozisyon ve seviye bağımsız olarak türden 5 soru seç
+      let questions = filtered;
+      if (questions.length < 5) {
+        questions = QUESTION_POOL.filter(q => q.type === state.selections.type);
+      }
+      // Rastgele 5 soru seç
+      state.questions = shuffle(questions).slice(0, 5);
+      state.step = 2;
+      state.current = 0;
+      state.answers = [];
+      state.times = [];
+      state.timeLeft = 120;
+      render();
+    }
+    function submitAnswer() {
+      const val = document.getElementById('answerInput').value.trim();
+      if (!val) {
+        document.getElementById('answerInput').classList.add('is-invalid');
+        return;
+      }
+      document.getElementById('answerInput').classList.remove('is-invalid');
+      state.answers.push(val);
+      state.times.push(120 - state.timeLeft);
+      clearInterval(state.timer);
+      if (state.current < state.questions.length - 1) {
+        state.current++;
+        state.timeLeft = 120;
+        render();
+      } else {
+        state.step = 3;
+        render();
+      }
+    }
+    function startTimer() {
+      if (state.timer) clearInterval(state.timer);
+      state.startedAt = Date.now();
+      state.timer = setInterval(() => {
+        state.timeLeft--;
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timer);
+          state.answers.push('(Yanıt yok - süre doldu)');
+          state.times.push(120);
+          if (state.current < state.questions.length - 1) {
+            state.current++;
+            state.timeLeft = 120;
+            render();
+          } else {
+            state.step = 3;
+            render();
+          }
+        } else {
+          const timerEl = document.getElementById('timer');
+          if (timerEl) timerEl.textContent = formatTime(state.timeLeft);
+        }
+      }, 1000);
+    }
+    function formatTime(sec) {
+      const m = Math.floor(sec/60);
+      const s = sec%60;
+      return `${m}:${s.toString().padStart(2,'0')}`;
+    }
+    function restart() {
+      state = { step: 0, selections: {}, questions: [], current: 0, answers: [], times: [], timer: null, timeLeft: 120, startedAt: null };
+      render();
+    }
+    function shuffle(arr) {
+      return arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    }
+    // Başlat
+    render();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

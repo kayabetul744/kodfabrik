@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Değişkenler ve Veri Tipleri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #276dc3;
+            --secondary: #4a90e2;
+            --accent: #1e4d8c;
+            --dark: #eff1f6;
+            --darker: #020617;
+            --light: #f4f4f5;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(71, 85, 105, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: var(--light);
+            min-height: 100vh;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(55, 118, 171, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 212, 59, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 60% 10%, rgba(16, 185, 129, 0.10) 0%, transparent 40%),
+                linear-gradient(120deg, #3776ab 0%, #f8fafc 60%, #ffd43b 100%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .game-title {
+            text-align: center;
+            margin: 2rem 0;
+            font-size: 2rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            aspect-ratio: 4/5;
+            perspective: 1000px;
+            cursor: pointer;
+            min-height: 350px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card-front {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            transform: rotateY(180deg);
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .card-description {
+            font-size: 1.1rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+
+        .card-example {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            text-align: left;
+            width: 100%;
+            font-size: 1rem;
+            white-space: pre;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .progress-bar {
+            background: rgba(39, 109, 195, 0.1);
+            border-radius: 9999px;
+            height: 10px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            border: 2px solid var(--primary);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .modal p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            background: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+
+            .game-title {
+                font-size: 1.5rem;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .card {
+                min-height: 300px;
+            }
+
+            .card-front {
+                padding: 1rem;
+            }
+
+            .card-title {
+                font-size: 1.3rem;
+            }
+
+            .card-description {
+                font-size: 1rem;
+            }
+
+            .card-example {
+                font-size: 0.9rem;
+                padding: 0.75rem;
+                max-height: 150px;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .modal h2 {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="game-title">R Değişkenler ve Veri Tipleri</h1>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="game-board">
+            <!-- Kartlar JavaScript ile eklenecek -->
+        </div>
+    </div>
+
+    <!-- Tebrik Modal -->
+    <div class="modal" id="congratsModal">
+        <div class="modal-content">
+            <h2>Tebrikler!</h2>
+            <p>R'daki tüm veri tiplerini başarıyla öğrendiniz. Artık R programlamada güçlü bir temele sahipsiniz!</p>
+            <button class="modal-btn" onclick="closeModal()">Tamam</button>
+        </div>
+    </div>
+
+    <script>
+        const cardData = [
+            {
+                type: 'numeric',
+                title: 'numeric',
+                description: 'Sayısal değerler (tam sayı ve ondalıklı).',
+                example: `x <- 42
+y <- 3.14
+z <- -10.5
+# Varsayılan veri tipi`
+            },
+            {
+                type: 'integer',
+                title: 'integer',
+                description: 'Tam sayı değerler.',
+                example: `x <- as.integer(42)
+y <- 42L
+z <- integer(5)
+# L suffix ile integer`
+            },
+            {
+                type: 'character',
+                title: 'character',
+                description: 'Metin değerleri.',
+                example: `isim <- "Ahmet"
+metin <- 'Merhaba Dünya!'
+karakter <- "R"
+# Çift veya tek tırnak`
+            },
+            {
+                type: 'logical',
+                title: 'logical',
+                description: 'TRUE veya FALSE değerleri.',
+                example: `dogru <- TRUE
+yanlis <- FALSE
+sonuc <- 5 > 3
+# Boolean değerler`
+            },
+            {
+                type: 'complex',
+                title: 'complex',
+                description: 'Karmaşık sayılar.',
+                example: `z1 <- 2 + 3i
+z2 <- complex(real = 2, imaginary = 3)
+z3 <- 1i
+# Karmaşık sayılar`
+            },
+            {
+                type: 'raw',
+                title: 'raw',
+                description: 'Ham byte değerleri.',
+                example: `x <- raw(5)
+y <- as.raw(c(65, 66, 67))
+z <- charToRaw("ABC")
+# Byte değerleri`
+            },
+            {
+                type: 'vector',
+                title: 'Vector',
+                description: 'Aynı tipte elemanlardan oluşan dizi.',
+                example: `sayilar <- c(1, 2, 3, 4, 5)
+isimler <- c("Ali", "Ayşe", "Mehmet")
+mantik <- c(TRUE, FALSE, TRUE)
+# c() fonksiyonu ile`
+            },
+            {
+                type: 'matrix',
+                title: 'Matrix',
+                description: '2 boyutlu sayısal dizi.',
+                example: `mat <- matrix(1:9, nrow = 3, ncol = 3)
+mat2 <- matrix(c(1,2,3,4), nrow = 2)
+mat3 <- diag(3)
+# 2 boyutlu dizi`
+            },
+            {
+                type: 'array',
+                title: 'Array',
+                description: 'Çok boyutlu dizi.',
+                example: `arr <- array(1:24, dim = c(2, 3, 4))
+arr2 <- array(1:8, dim = c(2, 2, 2))
+# 3+ boyutlu dizi`
+            },
+            {
+                type: 'data.frame',
+                title: 'Data Frame',
+                description: 'Tablo formatında veri yapısı.',
+                example: `df <- data.frame(
+  isim = c("Ali", "Ayşe", "Mehmet"),
+  yas = c(25, 30, 35),
+  sehir = c("İstanbul", "Ankara", "İzmir")
+)
+# Tablo yapısı`
+            },
+            {
+                type: 'list',
+                title: 'List',
+                description: 'Farklı tipte elemanları içerebilen yapı.',
+                example: `liste <- list(
+  isim = "Ahmet",
+  yas = 25,
+  sehirler = c("İstanbul", "Ankara"),
+  aktif = TRUE
+)
+# Heterojen yapı`
+            },
+            {
+                type: 'factor',
+                title: 'Factor',
+                description: 'Kategorik değişkenler.',
+                example: `sehirler <- factor(c("İstanbul", "Ankara", "İzmir"))
+seviyeler <- factor(c("Düşük", "Orta", "Yüksek"), 
+                   levels = c("Düşük", "Orta", "Yüksek"))
+# Kategorik veri`
+            },
+            {
+                type: 'ts',
+                title: 'Time Series',
+                description: 'Zaman serisi verisi.',
+                example: `ts_data <- ts(1:12, frequency = 12, start = c(2020, 1))
+ts_monthly <- ts(rnorm(24), frequency = 12)
+# Zaman serisi`
+            },
+            {
+                type: 'function',
+                title: 'Function',
+                description: 'Çalıştırılabilir kod bloğu.',
+                example: `topla <- function(x, y) {
+  return(x + y)
+}
+
+kare <- function(x) x^2
+# Fonksiyon tanımlama`
+            },
+            {
+                type: 'environment',
+                title: 'Environment',
+                description: 'Değişken ve fonksiyonların saklandığı ortam.',
+                example: `env <- new.env()
+env$x <- 10
+env$y <- "merhaba"
+attach(env)
+# Ortam yönetimi`
+            },
+            {
+                type: 'formula',
+                title: 'Formula',
+                description: 'Model formülü tanımlama.',
+                example: `formula1 <- y ~ x
+formula2 <- y ~ x1 + x2 + x3
+formula3 <- y ~ . - x1
+# Model formülleri`
+            },
+            {
+                type: 'expression',
+                title: 'Expression',
+                description: 'Çalıştırılmayan kod ifadesi.',
+                example: `expr <- expression(x^2 + y^2)
+expr2 <- quote(sin(x) + cos(y))
+# Kod ifadesi`
+            },
+            {
+                type: 'call',
+                title: 'Call',
+                description: 'Fonksiyon çağrısı.',
+                example: `call1 <- call("mean", x = 1:10)
+call2 <- quote(mean(1:10))
+# Fonksiyon çağrısı`
+            },
+            {
+                type: 'name',
+                title: 'Name',
+                description: 'Değişken adı.',
+                example: `var_name <- as.name("x")
+var_sym <- quote(x)
+# Değişken adı`
+            },
+            {
+                type: 'language',
+                title: 'Language',
+                description: 'R dil yapısı.',
+                example: `lang <- quote(if(x > 0) "pozitif" else "negatif")
+lang2 <- quote(for(i in 1:10) print(i))
+# Dil yapısı`
+            }
+        ];
+
+        let flippedCards = 0;
+
+        function createCards() {
+            const gameBoard = document.querySelector('.game-board');
+            cardData.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3 class="card-title">${card.title}</h3>
+                            <p class="card-description">${card.description}</p>
+                            <pre class="card-example">${card.example}</pre>
+                        </div>
+                        <div class="card-back">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                `;
+
+                cardElement.addEventListener('click', () => flipCard(cardElement));
+                gameBoard.appendChild(cardElement);
+            });
+        }
+
+        function flipCard(cardElement) {
+            if (!cardElement.classList.contains('flipped')) {
+                cardElement.classList.add('flipped');
+                flippedCards++;
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progress = (flippedCards / cardData.length) * 100;
+            document.querySelector('.progress-fill').style.width = `${progress}%`;
+
+            if (flippedCards === cardData.length) {
+                setTimeout(showCongratsModal, 500);
+            }
+        }
+
+        function showCongratsModal() {
+            document.getElementById('congratsModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('congratsModal').style.display = 'none';
+        }
+
+        // Oyunu başlat
+        document.addEventListener('DOMContentLoaded', createCards);
+    </script>
+</body>
+</html>
+
+

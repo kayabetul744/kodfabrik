@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Değişkenler ve Veri Tipleri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #f7df1e;
+            --secondary: #f0db4f;
+            --accent: #d4af37;
+            --dark: #eff1f6;
+            --darker: #020617;
+            --light: #f4f4f5;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(71, 85, 105, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: var(--light);
+            min-height: 100vh;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(55, 118, 171, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 212, 59, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 60% 10%, rgba(16, 185, 129, 0.10) 0%, transparent 40%),
+                linear-gradient(120deg, #3776ab 0%, #f8fafc 60%, #ffd43b 100%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .game-title {
+            text-align: center;
+            margin: 2rem 0;
+            font-size: 2rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            aspect-ratio: 4/5;
+            perspective: 1000px;
+            cursor: pointer;
+            min-height: 350px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card-front {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            transform: rotateY(180deg);
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .card-description {
+            font-size: 1.1rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+
+        .card-example {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            text-align: left;
+            width: 100%;
+            font-size: 1rem;
+            white-space: pre;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .progress-bar {
+            background: rgba(247, 223, 30, 0.1);
+            border-radius: 9999px;
+            height: 10px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            border: 2px solid var(--primary);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .modal p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            background: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+
+            .game-title {
+                font-size: 1.5rem;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .card {
+                min-height: 300px;
+            }
+
+            .card-front {
+                padding: 1rem;
+            }
+
+            .card-title {
+                font-size: 1.3rem;
+            }
+
+            .card-description {
+                font-size: 1rem;
+            }
+
+            .card-example {
+                font-size: 0.9rem;
+                padding: 0.75rem;
+                max-height: 150px;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .modal h2 {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="game-title">JavaScript Değişkenler ve Veri Tipleri</h1>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="game-board">
+            <!-- Kartlar JavaScript ile eklenecek -->
+        </div>
+    </div>
+
+    <!-- Tebrik Modal -->
+    <div class="modal" id="congratsModal">
+        <div class="modal-content">
+            <h2>Tebrikler!</h2>
+            <p>JavaScript'teki tüm veri tiplerini başarıyla öğrendiniz. Artık JavaScript programlamada güçlü bir temele sahipsiniz!</p>
+            <button class="modal-btn" onclick="closeModal()">Tamam</button>
+        </div>
+    </div>
+
+    <script>
+        const cardData = [
+            {
+                type: 'string',
+                title: 'String',
+                description: 'Metinsel verileri tutmak için kullanılır.',
+                example: `let isim = "Ahmet";
+let metin = 'Merhaba Dünya!';
+let uzunMetin = \`Çok satırlı
+metin yazabilirsiniz.\`;`
+            },
+            {
+                type: 'number',
+                title: 'Number',
+                description: 'Hem tam sayı hem ondalıklı sayıları tutar.',
+                example: `let yas = 25;
+let pi = 3.14;
+let buyuk = 1.7e308;
+let negatif = -10;`
+            },
+            {
+                type: 'boolean',
+                title: 'Boolean',
+                description: 'True veya False değerlerini tutar.',
+                example: `let dogruMu = true;
+let yanlisMi = false;
+let sonuc = 5 > 3; // true`
+            },
+            {
+                type: 'undefined',
+                title: 'undefined',
+                description: 'Değer atanmamış değişkenlerin tipi.',
+                example: `let deger;
+console.log(deger); // undefined
+let tanimsiz = undefined;`
+            },
+            {
+                type: 'null',
+                title: 'null',
+                description: 'Bilinçli olarak boş değer atanmış.',
+                example: `let deger = null;
+if (deger === null) {
+    console.log("Değer boş");
+}`
+            },
+            {
+                type: 'object',
+                title: 'Object',
+                description: 'Anahtar-değer çiftlerini tutan nesne.',
+                example: `let kullanici = {
+    ad: "Ayşe",
+    yas: 30,
+    aktif: true
+};
+console.log(kullanici.ad);`
+            },
+            {
+                type: 'array',
+                title: 'Array',
+                description: 'Sıralı veri koleksiyonudur.',
+                example: `let renkler = ["kırmızı", "mavi", "yeşil"];
+let sayilar = [1, 2, 3, 4, 5];
+let karisik = [1, "elma", true, 3.14];`
+            },
+            {
+                type: 'function',
+                title: 'Function',
+                description: 'Çalıştırılabilir kod bloğu.',
+                example: `function selamla(isim) {
+    return "Merhaba " + isim + "!";
+}
+
+let fonksiyon = function() {
+    return "Anonim fonksiyon";
+};`
+            },
+            {
+                type: 'symbol',
+                title: 'Symbol',
+                description: 'ES6 ile gelen benzersiz tanımlayıcı.',
+                example: `let sembol1 = Symbol("açıklama");
+let sembol2 = Symbol("açıklama");
+console.log(sembol1 === sembol2); // false`
+            },
+            {
+                type: 'bigint',
+                title: 'BigInt',
+                description: 'ES2020 ile gelen büyük tam sayılar.',
+                example: `let buyukSayi = 9007199254740991n;
+let buyuk = BigInt("12345678901234567890");
+let toplam = buyukSayi + 1n;`
+            },
+            {
+                type: 'typeof',
+                title: 'typeof Operatörü',
+                description: 'Değişkenin tipini öğrenmek için kullanılır.',
+                example: `console.log(typeof "merhaba"); // "string"
+console.log(typeof 42); // "number"
+console.log(typeof true); // "boolean"
+console.log(typeof undefined); // "undefined"
+console.log(typeof null); // "object" (JavaScript hatası)`
+            },
+            {
+                type: 'type_conversion',
+                title: 'Tip Dönüşümleri',
+                description: 'Bir tipten diğerine dönüştürme.',
+                example: `// String'e dönüştürme
+let sayi = 42;
+let metin = String(sayi); // "42"
+
+// Number'a dönüştürme
+let metin2 = "123";
+let sayi2 = Number(metin2); // 123
+
+// Boolean'a dönüştürme
+let deger = Boolean(1); // true`
+            }
+        ];
+
+        let flippedCards = 0;
+
+        function createCards() {
+            const gameBoard = document.querySelector('.game-board');
+            cardData.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3 class="card-title">${card.title}</h3>
+                            <p class="card-description">${card.description}</p>
+                            <pre class="card-example">${card.example}</pre>
+                        </div>
+                        <div class="card-back">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                `;
+
+                cardElement.addEventListener('click', () => flipCard(cardElement));
+                gameBoard.appendChild(cardElement);
+            });
+        }
+
+        function flipCard(cardElement) {
+            if (!cardElement.classList.contains('flipped')) {
+                cardElement.classList.add('flipped');
+                flippedCards++;
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progress = (flippedCards / cardData.length) * 100;
+            document.querySelector('.progress-fill').style.width = `${progress}%`;
+
+            if (flippedCards === cardData.length) {
+                setTimeout(showCongratsModal, 500);
+            }
+        }
+
+        function showCongratsModal() {
+            document.getElementById('congratsModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('congratsModal').style.display = 'none';
+        }
+
+        // Oyunu başlat
+        document.addEventListener('DOMContentLoaded', createCards);
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KODFABRİK - Programlama Dillerini Oyunlaştırarak Öğren</title>
+    <meta name="description" content="15 popüler programlama dilini eğlenceli ve interaktif yöntemlerle öğrenin. Python, JavaScript, Java ve daha fazlası için oyunlaştırılmış eğitim platformu.">
+    
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS for Real Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+            text-decoration: none;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--text-primary) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color: var(--light-color);
+            color: var(--primary-color) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.03;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .cta-button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+            color: white;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            height: auto;
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #fef7ff 0%, #f0f9ff 20%, #ecfdf5 40%, #fff7ed 60%, #fef3c7 80%, #f3e8ff 100%);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.7;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+            text-align: center;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 60px rgba(37, 99, 235, 0.15);
+            transform: translateY(-8px) scale(1.02);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:nth-child(1) .feature-icon {
+            background: linear-gradient(135deg, #ec4899, #f97316);
+        }
+
+        .feature-card:nth-child(2) .feature-icon {
+            background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+        }
+
+        .feature-card:nth-child(3) .feature-icon {
+            background: linear-gradient(135deg, #10b981, #f59e0b);
+        }
+
+        .feature-card:nth-child(4) .feature-icon {
+            background: linear-gradient(135deg, #ef4444, #8b5cf6);
+        }
+
+        .feature-card:nth-child(5) .feature-icon {
+            background: linear-gradient(135deg, #06b6d4, #10b981);
+        }
+
+        .feature-card:nth-child(6) .feature-icon {
+            background: linear-gradient(135deg, #f59e0b, #ec4899);
+        }
+
+        .feature-card:nth-child(7) .feature-icon {
+            background: linear-gradient(135deg, #3b82f6, #ef4444);
+        }
+
+        .feature-card:nth-child(8) .feature-icon {
+            background: linear-gradient(135deg, #10b981, #8b5cf6);
+        }
+
+        .feature-icon i {
+            font-size: 1.8rem;
+            color: white;
+            z-index: 2;
+            position: relative;
+        }
+
+        .feature-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon::before {
+            opacity: 1;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Tech News Section */
+        .tech-news-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+        }
+
+        .news-carousel {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .news-item.active {
+            opacity: 1;
+        }
+
+        .news-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+            gap: 0.5rem;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* Code Cards Section */
+        .code-cards-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #fef7ff 0%, #f0f9ff 100%);
+        }
+
+        .code-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .code-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .code-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+        }
+
+        #world-map {
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .map-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .map-info.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Interview Section */
+        .interview-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+        }
+
+        .interview-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .interview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* CV Builder Section */
+        .cv-builder-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%);
+        }
+
+        .cv-template {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .cv-template:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Programmers Section */
+        .programmers-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+        }
+
+        .programmer-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .programmer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .programmer-header {
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            position: relative;
+        }
+
+        .programmer-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid white;
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            object-fit: cover;
+        }
+
+        .programmer-content {
+            padding: 3rem 1.5rem 1.5rem;
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0c1329 0%, #1e293b 25%, #312e81 50%, #1e293b 75%, #0c1329 100%);
+            color: white;
+            padding: 5rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes footerFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-brand {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .footer-section h5 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 2rem;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-section h5::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 2px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scaleX(1); }
+            50% { opacity: 0.7; transform: scaleX(1.1); }
+        }
+
+        .footer-link {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 1.1rem;
+            line-height: 2.2;
+            transition: all 0.4s ease;
+            display: block;
+            font-weight: 500;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .footer-link::before {
+            content: '→';
+            position: absolute;
+            left: -20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            color: var(--primary-color);
+        }
+
+        .footer-link:hover {
+            color: #3b82f6;
+            transform: translateX(15px);
+            padding-left: 25px;
+        }
+
+        .footer-link:hover::before {
+            opacity: 1;
+            left: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3b82f6;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            font-size: 1.4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .social-link i {
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-link:hover {
+            color: white;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+            border-color: transparent;
+        }
+
+        .social-link:hover::before {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            margin-top: 4rem;
+            padding-top: 2.5rem;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Video Player */
+        .video-trigger {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.3);
+            transition: all 0.4s ease;
+            z-index: 1000;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            animation: videoPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes videoPulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 15px 40px rgba(59, 130, 246, 0.3);
+            }
+            50% { 
+                transform: scale(1.05); 
+                box-shadow: 0 20px 50px rgba(59, 130, 246, 0.5);
+            }
+        }
+
+        .video-trigger::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .video-trigger:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 25px 60px rgba(59, 130, 246, 0.5);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .video-trigger:hover::before {
+            opacity: 1;
+        }
+
+        .video-trigger i {
+            font-size: 1.8rem;
+            margin-left: 4px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .video-container {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: between;
+        }
+
+        .video-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-code"></i> KODFABRİK
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="gercek-proje-deneyimleri.html">
+                            <i class="fas fa-folder-open"></i> Gerçek Proje Deneyimleri
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pomodoro.html">
+                            <i class="fas fa-clock"></i> Pomodoro
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hakkimizda">
+                            <i class="fas fa-users"></i> Hakkımızda
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sss">
+                            <i class="fas fa-question-circle"></i> SSS
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="animate-fade-in-up">
+                        <h1 class="hero-title">
+                            Programlama Dillerini
+                            <span style="color: var(--primary-color);">Oyunlaştırarak</span>
+                            Öğrenin
+                        </h1>
+                        <p class="hero-subtitle">
+                            KODFABRİK ile 15 popüler programlama dilini eğlenceli, interaktif ve 
+                            gerçek proje odaklı yaklaşımla öğrenin. Sıfırdan uzman seviyesine 
+                            kadar her seviyede eğitim içeriği.
+                        </p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <a href="oyunlastirilmis-ogrenme.html" class="cta-button">
+                                <i class="fas fa-rocket"></i>
+                                Eğlenerek Öğrenmeye Başla
+                            </a>
+                            <a href="oyunlastirilmis-ogrenme.html" class="btn btn-outline-primary btn-lg" style="border-radius: 12px;">
+                                <i class="fas fa-play"></i>
+                                Demo İzle
+                            </a>
+                        </div>
+                        
+                        <!-- Stats -->
+                        <div class="row mt-5">
+                            <div class="col-4 text-center">
+                                <div class="h2 fw-bold text-primary mb-0">15</div>
+                                <small class="text-muted fw-medium">Programlama Dili</small>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="h2 fw-bold text-primary mb-0">50+</div>
+                                <small class="text-muted fw-medium">İnteraktif Proje</small>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image animate-float">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="KODFABRİK Programlama Eğitimi" 
+                             class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section id="yazilima-giris" class="intro-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Yazılıma Giriş</h2>
+                <p class="section-subtitle">
+                    Yazılım geliştirme, günümüzün en değerli ve gelecek vaat eden mesleklerinden biridir. 
+                    KODFABRİK olarak, programlama öğrenimini eğlenceli, anlaşılır ve pratik bir deneyime 
+                    dönüştürüyoruz.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+                <a href="https://www.codecademy.com/learn/learn-python-3" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 class="feature-title">Oyunlaştırılmış Öğrenme</h3>
+                    <p class="feature-description">
+                        Puan toplama, rozet kazanma ve seviye atlama sistemi ile programlama öğrenimini eğlenceli bir oyuna dönüştürüyoruz.
+                    </p>
+                </a>
+
+                <a href="https://github.com/topics/beginner-project" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <h3 class="feature-title">Gerçek Projeler</h3>
+                    <p class="feature-description">
+                        Her programlama dili için gerçek dünya projeleri geliştirerek teorik bilgiyi pratikte uygulamanızı sağlıyoruz.
+                    </p>
+                </a>
+
+                <a href="https://www.coursera.org/courses?query=programming" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="feature-title">Esnek Öğrenme</h3>
+                    <p class="feature-description">
+                        Kendi hızınızda, istediğiniz zaman ve yerden öğrenme imkanı ile hayat tarzınıza uygun eğitim.
+                    </p>
+                </a>
+
+                <a href="cv-hazirlama.html" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 class="feature-title">Kariyer Desteği</h3>
+                    <p class="feature-description">
+                        İş bulma rehberi, CV hazırlama desteği ve kariyer danışmanlığı ile profesyonel hayata hazırlanın.
+                    </p>
+                </a>
+
+                <a href="https://leetcode.com/explore/" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">Hızlı İlerleme</h3>
+                    <p class="feature-description">
+                        Optimize edilmiş öğrenme yolları ile kısa sürede maksimum verimlilik elde edin.
+                    </p>
+                </a>
+
+                <a href="https://roadmap.sh/" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-target"></i>
+                    </div>
+                    <h3 class="feature-title">Hedef Odaklı</h3>
+                    <p class="feature-description">
+                        Kişiselleştirilmiş öğrenme hedefleri ve ilerleme takibi ile başarıya odaklanın.
+                    </p>
+                </a>
+
+                <a href="https://developer.mozilla.org/en-US/docs/Learn" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="feature-title">Kapsamlı Dokümantasyon</h3>
+                    <p class="feature-description">
+                        Detaylı örnekler ve açıklamalarla desteklenen kapsamlı öğrenme materyalleri.
+                    </p>
+                </a>
+
+                <a href="https://stackoverflow.com/questions/tagged/beginner" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Topluluk Desteği</h3>
+                    <p class="feature-description">
+                        Milyonlarca geliştirici ile etkileşim kurarak sorularınıza anında yanıt alın.
+                    </p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech News Section -->
+    <section class="tech-news-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Güncel Yazılım Haberleri</h2>
+                <p class="section-subtitle">
+                    Teknoloji dünyasından en son gelişmeleri takip edin
+                </p>
+            </div>
+
+            <div class="news-carousel">
+                <div class="news-item active">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge bg-primary">AI</span>
+                                <span class="badge bg-danger">Hot</span>
+                            </div>
+                            <h3 class="h4 fw-bold mb-3">OpenAI GPT-4 Turbo Güncellemesi</h3>
+                            <p class="text-muted mb-3">Daha hızlı işlem ve güncellenen bilgi tabanı ile kod geliştirme</p>
+                            <a href="https://openai.com/blog/gpt-4-turbo" class="text-primary fw-medium">
+                                Devamını Oku <i class="fas fa-external-link-alt ms-1"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=200&fit=crop" 
+                                 alt="AI Technology" class="img-fluid rounded-3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="news-item">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge bg-success">Machine Learning</span>
+                                <span class="badge bg-warning">Trending</span>
+                            </div>
+                            <h3 class="h4 fw-bold mb-3">Google Bard AI Kod Yazma Desteği</h3>
+                            <p class="text-muted mb-3">20+ programlama dili için gelişmiş kod üretimi ve hata ayıklama</p>
+                            <a href="https://blog.google/technology/ai/code-with-bard/" class="text-primary fw-medium">
+                                Devamını Oku <i class="fas fa-external-link-alt ms-1"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=300&h=200&fit=crop" 
+                                 alt="Machine Learning" class="img-fluid rounded-3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="news-item">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge bg-info">GitHub</span>
+                                <span class="badge bg-danger">New</span>
+                            </div>
+                            <h3 class="h4 fw-bold mb-3">GitHub Copilot X ile AI Asistan</h3>
+                            <p class="text-muted mb-3">Chat tabanlı kod asistanı ve otomatik pull request özeti</p>
+                            <a href="https://github.blog/2023-03-22-github-copilot-x-the-ai-powered-developer-experience/" class="text-primary fw-medium">
+                                Devamını Oku <i class="fas fa-external-link-alt ms-1"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=300&h=200&fit=crop" 
+                                 alt="GitHub Copilot" class="img-fluid rounded-3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="news-item">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge bg-purple">AI Tools</span>
+                                <span class="badge bg-warning">Popular</span>
+                            </div>
+                            <h3 class="h4 fw-bold mb-3">Microsoft Copilot Studio Açıldı</h3>
+                            <p class="text-muted mb-3">No-code AI asistan oluşturma platformu geliştiriciler için</p>
+                            <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/" class="text-primary fw-medium">
+                                Devamını Oku <i class="fas fa-external-link-alt ms-1"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=300&h=200&fit=crop" 
+                                 alt="Microsoft AI" class="img-fluid rounded-3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="news-item">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge bg-danger">Meta AI</span>
+                                <span class="badge bg-success">Launch</span>
+                            </div>
+                            <h3 class="h4 fw-bold mb-3">Meta Code Llama 2 Açık Kaynak AI</h3>
+                            <p class="text-muted mb-3">Ücretsiz kod üretimi için özel olarak eğitilmiş büyük dil modeli</p>
+                            <a href="https://ai.meta.com/blog/code-llama-large-language-model-coding/" class="text-primary fw-medium">
+                                Devamını Oku <i class="fas fa-external-link-alt ms-1"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=300&h=200&fit=crop" 
+                                 alt="Meta AI" class="img-fluid rounded-3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="news-indicators">
+                <div class="indicator active" onclick="showNews(0)"></div>
+                <div class="indicator" onclick="showNews(1)"></div>
+                <div class="indicator" onclick="showNews(2)"></div>
+                <div class="indicator" onclick="showNews(3)"></div>
+                <div class="indicator" onclick="showNews(4)"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Cards Section -->
+    <section id="projeler" class="code-cards-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Kod Kartları ile Öğrenmeye Ne Dersin?</h2>
+                <p class="section-subtitle">
+                    İnteraktif kod kartlarımızla programlama dillerini eğlenceli bir şekilde öğrenin. 
+                    Her kart, pratik örnekler ve anında geribildirim içerir.
+                </p>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-python.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #3776ab, #ffd343);">
+                            🐍
+                        </div>
+                        <h5 class="fw-bold mb-2">Python</h5>
+                        <p class="text-muted mb-3">2.5k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.8
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-javascript.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #f7df1e, #f7931e);">
+                            ⚡
+                        </div>
+                        <h5 class="fw-bold mb-2">JavaScript</h5>
+                        <p class="text-muted mb-3">3.2k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.9
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-java.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #ed8b00, #f89500);">
+                            ☕
+                        </div>
+                        <h5 class="fw-bold mb-2">Java</h5>
+                        <p class="text-muted mb-3">2.1k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.6
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-cpp.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #00599c, #004182);">
+                            ⚙️
+                        </div>
+                        <h5 class="fw-bold mb-2">C++</h5>
+                        <p class="text-muted mb-3">1.2k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.5
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-csharp.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #68217a, #007acc);">
+                            🎯
+                        </div>
+                        <h5 class="fw-bold mb-2">C#</h5>
+                        <p class="text-muted mb-3">1.8k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.7
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-php.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #777bb4, #4f5d95);">
+                            🐘
+                        </div>
+                        <h5 class="fw-bold mb-2">PHP</h5>
+                        <p class="text-muted mb-3">1.5k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.4
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-ruby.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #cc342d, #a91e1e);">
+                            💎
+                        </div>
+                        <h5 class="fw-bold mb-2">Ruby</h5>
+                        <p class="text-muted mb-3">1.1k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.3
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-go.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #00add8, #5dc9e2);">
+                            🚀
+                        </div>
+                        <h5 class="fw-bold mb-2">Go</h5>
+                        <p class="text-muted mb-3">1.3k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.6
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-swift.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #ff6b35, #f7931e);">
+                            🍎
+                        </div>
+                        <h5 class="fw-bold mb-2">Swift</h5>
+                        <p class="text-muted mb-3">1.4k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.5
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-kotlin.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #7f52ff, #ff6b6b);">
+                            🔥
+                        </div>
+                        <h5 class="fw-bold mb-2">Kotlin</h5>
+                        <p class="text-muted mb-3">1.6k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.7
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-rust.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #ce422b, #dea584);">
+                            🦀
+                        </div>
+                        <h5 class="fw-bold mb-2">Rust</h5>
+                        <p class="text-muted mb-3">1.0k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.8
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-typescript.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #3178c6, #235a97);">
+                            📘
+                        </div>
+                        <h5 class="fw-bold mb-2">TypeScript</h5>
+                        <p class="text-muted mb-3">1.5k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.8
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-dart.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #00b4ab, #0175c2);">
+                            🎯
+                        </div>
+                        <h5 class="fw-bold mb-2">Dart</h5>
+                        <p class="text-muted mb-3">1.2k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.4
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-scala.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #dc322f, #f39c12);">
+                            ⚡
+                        </div>
+                        <h5 class="fw-bold mb-2">Scala</h5>
+                        <p class="text-muted mb-3">0.9k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.3
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="kart-r.html" class="code-card">
+                        <div class="code-icon" style="background: linear-gradient(135deg, #276dc3, #165caa);">
+                            📊
+                        </div>
+                        <h5 class="fw-bold mb-2">R</h5>
+                        <p class="text-muted mb-3">1.1k öğrenci aktif olarak öğreniyor</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.5
+                            </span>
+                            <span class="badge bg-primary">Başla</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+           
+        </div>
+    </section>
+
+    <!-- Map Section -->
+<section class="map-section">
+    <div class="container">
+        
+        <div class="text-center mb-5">
+            <h2 class="section-title text-white">Son 15 Yılda Yazılımda Nereden Nereye</h2>
+            <p class="section-subtitle text-light">
+                Dünya genelinde yazılım gelişiminin son 15 yılda aldığı yolu keşfedin
+            </p>
+        </div>
+
+        <!-- Dünya haritası alanı -->
+        <div id="world-map"></div>
+        
+        <!-- Ülke bilgileri alanı -->
+        <div id="map-info" class="map-info">
+            <h4 id="country-name" class="text-white mb-3"></h4>
+            <div id="country-details"></div>
+        </div>
+
+        <!-- Detaylı Trend Analizi Butonu -->
+        <div class="text-center mt-4">
+            <a href="harita.html" class="btn btn-light btn-lg">
+                <i class="fas fa-chart-line me-2"></i>
+                Detaylı Trend Analizi
+            </a>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Interview Section -->
+    <section class="interview-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="mb-4">
+                        <span class="badge bg-success fs-6 mb-3">
+                            <i class="fas fa-bolt me-1"></i>
+                            Mülakat Hazırlığı
+                        </span>
+                        <h2 class="section-title text-start">Mülakat Simülasyonu</h2>
+                        <p class="section-subtitle text-start">
+                            Yapay zeka destekli mülakat simülasyonumuzla kendinizi test edin. 
+                            Gerçek şirket mülakatlarına hazırlanın ve özgüveninizi artırın.
+                        </p>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="bg-success bg-opacity-10 rounded p-2 me-3">
+                                <i class="fas fa-comments text-success"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold">Gerçek Mülakat Soruları</h5>
+                                <p class="text-muted">Teknoloji şirketlerinden gerçek mülakat sorularıyla pratik yapın</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="bg-success bg-opacity-10 rounded p-2 me-3">
+                                <i class="fas fa-clock text-success"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold">Zamanlı Simülasyon</h5>
+                                <p class="text-muted">Gerçek mülakat ortamını simüle eden zamanlı sorular</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start">
+                            <div class="bg-success bg-opacity-10 rounded p-2 me-3">
+                                <i class="fas fa-target text-success"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold">Hedefli Geri Bildirim</h5>
+                                <p class="text-muted">Performansınızı analiz eden detaylı geri bildirim sistemi</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="mulakat.html" class="btn btn-success btn-lg" style="border-radius: 12px; padding: 1rem 2rem;">
+                        Mülakat Simülasyonunu Başlat
+                        <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+
+                <div class="col-lg-6">
+                    <a href="https://www.interviewbit.com/" class="interview-card">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h5 class="fw-bold mb-0">Teknik Mülakat Sorusu</h5>
+                            <span class="badge bg-warning">Orta Seviye</span>
+                        </div>
+                        
+                        <div class="bg-light rounded p-3 mb-3">
+                            <p class="font-monospace text-muted mb-0">
+                                "Bir dizideki en büyük ikinci elemanı bulan algoritmanın 
+                                zaman karmaşıklığını açıklayabilir misiniz?"
+                            </p>
+                        </div>
+                        
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="text-success">
+                                    <i class="fas fa-circle" style="font-size: 0.5rem;"></i>
+                                    Ses kayıt aktif
+                                </span>
+                                <span class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>
+                                    Kalan süre: 08:45
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CV Builder Section -->
+    <section class="cv-builder-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <div class="bg-white rounded-3 p-4 shadow" style="transform: rotate(2deg);">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <h6 class="fw-bold mb-0">Betülkaya</h6>
+                                    <span class="badge bg-primary">Frontend Developer</span>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="progress mb-2" style="height: 8px;">
+                                        <div class="progress-bar bg-primary" style="width: 80%"></div>
+                                    </div>
+                                    <div class="progress mb-2" style="height: 8px;">
+                                        <div class="progress-bar bg-success" style="width: 60%"></div>
+                                    </div>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-info" style="width: 70%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-4">
+                            <a href="https://www.overleaf.com/latex/templates/software-developer-resume/gqxmqsvsbdjf" class="cv-template">
+                                <div class="bg-primary rounded mb-2" style="height: 60px;"></div>
+                                <small class="fw-medium">Modern Developer</small>
+                                <br><small class="text-muted">2.1k indirme</small>
+                            </a>
+                        </div>
+                        
+                        <div class="col-4">
+                            <a href="https://docs.google.com/document/u/0/?ftv=1&folder=0AAlLiQfqAAa_Uk9PVA&tgif=d" class="cv-template">
+                                <div class="bg-success rounded mb-2" style="height: 60px;"></div>
+                                <small class="fw-medium">Tech Professional</small>
+                                <br><small class="text-muted">1.8k indirme</small>
+                            </a>
+                        </div>
+                        
+                        <div class="col-4">
+                            <a href="https://www.figma.com/community/file/1086901197750758338" class="cv-template">
+                                <div class="bg-info rounded mb-2" style="height: 60px;"></div>
+                                <small class="fw-medium">Full Stack</small>
+                                <br><small class="text-muted">1.5k indirme</small>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="mb-4">
+                        <span class="badge bg-warning fs-6 mb-3">
+                            <i class="fas fa-sparkles me-1"></i>
+                            CV Hazırlama Aracı
+                        </span>
+                        <h2 class="section-title text-start">Profesyonel CV Hazırlama Aracı</h2>
+                        <p class="section-subtitle text-start">
+                            AI destekli CV yapıcımızla teknoloji sektörüne özel profesyonel özgeçmişinizi dakikalar içinde oluşturun.
+                        </p>
+                    </div>
+
+                    <div class="mb-4">
+
+
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="bg-warning bg-opacity-10 rounded p-2 me-3">
+                                <i class="fas fa-file-alt text-warning"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold">Profesyonel Şablonlar</h5>
+                                <p class="text-muted">Teknoloji sektörüne özel tasarlanmış şablonlar</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start">
+                            <div class="bg-warning bg-opacity-10 rounded p-2 me-3">
+                                <i class="fas fa-download text-warning"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold">Çoklu Format Desteği</h5>
+                                <p class="text-muted">PDF, Word ve diğer formatlarda indirin</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <a href="cv-hazirlama.html" class="btn btn-warning btn-lg" style="border-radius: 12px; padding: 1rem 2rem;">
+                            CV Oluşturmaya Başla
+                            <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                        <a href="https://resume.io/" class="btn btn-outline-warning btn-lg" style="border-radius: 12px; padding: 1rem 2rem;">
+                            <i class="fas fa-eye me-2"></i>
+                            Önizleme
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legendary Programmers Section -->
+    <section class="programmers-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary fs-6 mb-3">
+                    <i class="fas fa-award me-1"></i>
+                    Efsanevi Yazılımcılar
+                </span>
+                <h2 class="section-title">Yazılım Dünyasının Efsaneleri</h2>
+                <p class="section-subtitle">
+                    Teknoloji dünyasını şekillendiren ve hayatımızı değiştiren programcıların 
+                    ilham verici hikayelerini keşfedin.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <a href="https://en.wikipedia.org/wiki/Linus_Torvalds" class="programmer-card">
+                        <div class="programmer-header">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Lc3_2018_%28263682303%29_%28cropped%29.jpeg/375px-Lc3_2018_%28263682303%29_%28cropped%29.jpeg" 
+                                 alt="Linus Torvalds" class="programmer-avatar">
+                        </div>
+                        <div class="programmer-content">
+                            <h5 class="fw-bold">Linus Torvalds</h5>
+                            <p class="text-primary fw-medium">Linux Yaratıcısı</p>
+                            <p class="text-muted small">Açık kaynak dünyasının lideri</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-primary">C</span>
+                                <span class="text-muted small">Milyonlarca sunucu</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="https://en.wikipedia.org/wiki/Brendan_Eich" class="programmer-card">
+                        <div class="programmer-header" style="background: linear-gradient(135deg, #f7df1e, #f7931e);">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Brendan_Eich_Mozilla_Foundation_official_photo.jpg/500px-Brendan_Eich_Mozilla_Foundation_official_photo.jpg" 
+                                 alt="Brendan Eich" class="programmer-avatar">
+                        </div>
+                        <div class="programmer-content">
+                            <h5 class="fw-bold">Brendan Eich</h5>
+                            <p class="text-warning fw-medium">JavaScript Yaratıcısı</p>
+                            <p class="text-muted small">Web'in temel taşı</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-warning">JavaScript</span>
+                                <span class="text-muted small">Tüm web siteleri</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="https://en.wikipedia.org/wiki/Guido_van_Rossum" class="programmer-card">
+                        <div class="programmer-header" style="background: linear-gradient(135deg, #3776ab, #ffd343);">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Guido_van_Rossum_in_PyConUS24_%28cropped%29.jpg/500px-Guido_van_Rossum_in_PyConUS24_%28cropped%29.jpg" 
+                                 alt="Guido van Rossum" class="programmer-avatar">
+                        </div>
+                        <div class="programmer-content">
+                            <h5 class="fw-bold">Guido van Rossum</h5>
+                            <p class="text-success fw-medium">Python Yaratıcısı</p>
+                            <p class="text-muted small">Programlamanın demokratikleşmesi</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-success">Python</span>
+                                <span class="text-muted small">AI ve veri bilimi</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="https://en.wikipedia.org/wiki/James_Gosling" class="programmer-card">
+                        <div class="programmer-header" style="background: linear-gradient(135deg, #ed8b00, #f89500);">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/James_Gosling_2008.jpg/500px-James_Gosling_2008.jpg" 
+                                 alt="James Gosling" class="programmer-avatar">
+                        </div>
+                        <div class="programmer-content">
+                            <h5 class="fw-bold">James Gosling</h5>
+                            <p class="text-danger fw-medium">Java Yaratıcısı</p>
+                            <p class="text-muted small">Enterprise yazılımın temeli</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-danger">Java</span>
+                                <span class="text-muted small">Milyarlarca cihaz</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="https://en.wikipedia.org/wiki/Anders_Hejlsberg" class="programmer-card">
+                        <div class="programmer-header" style="background: linear-gradient(135deg, #3178c6, #235a97);">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Anders_Hejlsberg.jpg/500px-Anders_Hejlsberg.jpg" 
+                                 alt="Anders Hejlsberg" class="programmer-avatar">
+                        </div>
+                        <div class="programmer-content">
+                            <h5 class="fw-bold">Anders Hejlsberg</h5>
+                            <p class="text-info fw-medium">C# ve TypeScript Yaratıcısı</p>
+                            <p class="text-muted small">Modern web geliştirme</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-info">C# / TypeScript</span>
+                                <span class="text-muted small">Microsoft ekosistemi</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="https://en.wikipedia.org/wiki/Ryan_Dahl" class="programmer-card">
+                        <div class="programmer-header" style="background: linear-gradient(135deg, #68a063, #8cc84b);">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Ryan_Dahl.jpg/500px-Ryan_Dahl.jpg" 
+                                 alt="Ryan Dahl" class="programmer-avatar">
+                        </div>
+                        <div class="programmer-content">
+                            <h5 class="fw-bold">Ryan Dahl</h5>
+                            <p class="text-success fw-medium">Node.js Kurucusu</p>
+                            <p class="text-muted small">Backend JavaScript devrimi</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-success">Node.js</span>
+                                <span class="text-muted small">Modern web uygulamaları</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="container">
+                <!-- Newsletter Section -->
+                <div class="bg-primary rounded-4 p-5 mb-5 text-center" style="margin-top: -3rem; position: relative; z-index: 10;">
+                    <h3 class="text-white fw-bold mb-3">Yazılım Dünyasından Haberdar Olun</h3>
+                    <p class="text-white opacity-75 mb-4">
+                        Yeni kurslar, teknoloji trendleri ve özel fırsatlardan ilk siz haberdar olun. 
+                        Haftada sadece 1 email gönderiyoruz.
+                    </p>
+                    <div class="row justify-content-center">
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <input type="email" class="form-control form-control-lg" placeholder="E-posta adresiniz">
+                                <button class="btn btn-light btn-lg fw-bold">Abone Ol</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Footer Content -->
+                <div class="row g-5">
+                    <!-- Company Info -->
+                    <div class="col-lg-4">
+                        <div class="footer-brand">
+                            <i class="fas fa-code me-2"></i>KODFABRİK
+                        </div>
+                        <p class="footer-description">
+                            Programlama dillerini oyunlaştırarak öğrenmenin en eğlenceli ve etkili yolu. 
+                            Geleceğin yazılımcıları burada yetişiyor.
+                        </p>
+                        
+                        <div class="social-links">
+                            <a href="https://facebook.com/kodfabrik" class="social-link">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://twitter.com/kodfabrik" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://instagram.com/kodfabrik" class="social-link">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://linkedin.com/company/kodfabrik" class="social-link">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/kodfabrik" class="social-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://youtube.com/kodfabrik" class="social-link">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Footer Sections -->
+                    <div class="col-lg-2">
+                        <h5>Öğrenme</h5>
+                        <a href="#" class="footer-link">Programlama Dilleri</a>
+                        <a href="#" class="footer-link">Oyunlaştırılmış Öğrenme</a>
+                        <a href="#" class="footer-link">Gerçek Proje Deneyimleri</a>
+                        <a href="#" class="footer-link">Sertifika Programı</a>
+                    </div>
+
+                    <div class="col-lg-2">
+                        <h5>Kaynak</h5>
+                        <a href="#" class="footer-link">Dokümantasyon</a>
+                        <a href="#" class="footer-link">API Referansı</a>
+                        <a href="#" class="footer-link">Topluluk</a>
+                        <a href="#" class="footer-link">Blog</a>
+                    </div>
+
+                    <div class="col-lg-2">
+                        <h5>Destek</h5>
+                        <a href="#" class="footer-link">Sıkça Sorulan Sorular</a>
+                        <a href="#" class="footer-link">İletişim</a>
+                        <a href="#" class="footer-link">Destek Merkezi</a>
+                        <a href="#" class="footer-link">Geri Bildirim</a>
+                    </div>
+
+                    <div class="col-lg-2">
+                        <h5>Şirket</h5>
+                        <a href="#hakkimizda" class="footer-link">Hakkımızda</a>
+                        <a href="#" class="footer-link">Kariyer</a>
+                        <a href="#" class="footer-link">Basın Kiti</a>
+                        <a href="#" class="footer-link">Gizlilik Politikası</a>
+                    </div>
+                </div>
+
+                <!-- Bottom Bar -->
+                <div class="footer-bottom">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                        <p class="mb-3 mb-md-0">© 2025 KODFABRİK. Tüm hakları saklıdır.</p>
+                        <div class="d-flex gap-4">
+                            <a href="#" class="text-decoration-none text-muted">Gizlilik Politikası</a>
+                            <a href="#" class="text-decoration-none text-muted">Kullanım Şartları</a>
+                            <a href="#" class="text-decoration-none text-muted">Çerez Politikası</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Player -->
+    <div class="video-trigger" onclick="openVideo()">
+        <i class="fas fa-play text-white" style="font-size: 1.5rem; margin-left: 3px;"></i>
+    </div>
+
+    <div id="video-modal" class="video-modal">
+        <div class="video-container">
+            <div class="video-header">
+                <h5 class="mb-0">KODFABRİK Tanıtım Videosu</h5>
+                <button class="video-close" onclick="closeVideo()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="ratio ratio-16x9">
+                <iframe id="youtube-video" 
+                        src="" 
+                        title="KODFABRİK Tanıtım Videosu" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // News Carousel
+        let currentNews = 0;
+        const newsItems = document.querySelectorAll('.news-item');
+        const indicators = document.querySelectorAll('.indicator');
+
+        function showNews(index) {
+            newsItems.forEach(item => item.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            newsItems[index].classList.add('active');
+            indicators[index].classList.add('active');
+            currentNews = index;
+        }
+
+        function nextNews() {
+            currentNews = (currentNews + 1) % newsItems.length;
+            showNews(currentNews);
+        }
+
+        setInterval(nextNews, 4000);
+
+        // World Map
+        let map;
+        let markers = [];
+
+        function initMap() {
+            map = L.map('world-map', {
+                center: [40, 0],
+                zoom: 2,
+                zoomControl: true,
+                scrollWheelZoom: false
+            });
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Country data with coordinates
+            const countryData = [
+                {
+                    name: 'ABD',
+                    lat: 39.8283,
+                    lng: -98.5795,
+                    projects: ['ChatGPT-4', 'Quantum Computing'],
+                    tech: 'AI, Quantum',
+                    description: 'Yapay zeka ve kuantum bilgisayar teknolojilerinde öncü'
+                },
+                {
+                    name: 'Çin',
+                    lat: 35.8617,
+                    lng: 104.1954,
+                    projects: ['BYD Otonom Araçlar', 'ByteDance AI'],
+                    tech: 'Autonomous, AI',
+                    description: 'Otonom araçlar ve yapay zeka alanında hızla gelişiyor'
+                },
+                {
+                    name: 'Almanya',
+                    lat: 51.1657,
+                    lng: 10.4515,
+                    projects: ['Mercedes EQS Software', 'SAP AI'],
+                    tech: 'Automotive AI, Enterprise',
+                    description: 'Otomotiv AI ve kurumsal yazılımlar'
+                },
+                {
+                    name: 'Türkiye',
+                    lat: 38.9637,
+                    lng: 35.2433,
+                    projects: ['Getir Global', 'Trendyol Tech'],
+                    tech: 'E-commerce, Delivery',
+                    description: 'E-ticaret ve teslimat teknolojilerinde yenilikçi'
+                },
+                {
+                    name: 'Hindistan',
+                    lat: 20.5937,
+                    lng: 78.9629,
+                    projects: ['UPI 2.0', 'Space Tech'],
+                    tech: 'Payments, Space',
+                    description: 'Dijital ödeme sistemleri ve uzay teknolojileri'
+                },
+                {
+                    name: 'İngiltere',
+                    lat: 55.3781,
+                    lng: -3.4360,
+                    projects: ['DeepMind AlphaFold', 'ARM Chips'],
+                    tech: 'AI Research, Chips',
+                    description: 'AI araştırmaları ve çip teknolojileri'
+                }
+            ];
+
+            countryData.forEach(country => {
+                const marker = L.marker([country.lat, country.lng])
+                    .addTo(map)
+                    .bindPopup(`
+                        <div style="min-width: 200px;">
+                            <h6 class="fw-bold mb-2">${country.name}</h6>
+                            <p class="small mb-2">${country.description}</p>
+                            <div class="mb-2">
+                                <strong>Projeler:</strong><br>
+                                ${country.projects.map(p => `• ${p}`).join('<br>')}
+                            </div>
+                            <span class="badge bg-primary">${country.tech}</span>
+                        </div>
+                    `)
+                    .on('click', function() {
+                        showCountryDetails(country);
+                    });
+
+                markers.push(marker);
+            });
+        }
+
+        function showCountryDetails(country) {
+            const mapInfo = document.getElementById('map-info');
+            const countryName = document.getElementById('country-name');
+            const countryDetails = document.getElementById('country-details');
+
+            countryName.textContent = country.name;
+            countryDetails.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-light mb-2">Öne Çıkan Projeler</h6>
+                        ${country.projects.map(project => `
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-arrow-right text-primary me-2"></i>
+                                <span class="text-light">${project}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-light mb-2">Teknoloji Alanları</h6>
+                        <p class="text-light">${country.description}</p>
+                        <span class="badge bg-primary fs-6">${country.tech}</span>
+                    </div>
+                </div>
+            `;
+
+            mapInfo.classList.add('active');
+        }
+
+        function showMapDetails() {
+            alert('Detaylı trend analizi sayfasına yönlendiriliyorsunuz...');
+        }
+
+        // Initialize map when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(initMap, 500);
+        });
+
+        // Video Player
+        function openVideo() {
+            const modal = document.getElementById('video-modal');
+            const iframe = document.getElementById('youtube-video');
+            
+            // YouTube video ID'sini URL'den çıkar
+            const videoUrl = 'https://youtube.com/shorts/p609spaKcBc?si=ek-PPk6l0QbVmE_B';
+            const videoId = 'p609spaKcBc';
+            
+            // YouTube embed URL'sini oluştur
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            modal.style.display = 'flex';
+        }
+
+        function closeVideo() {
+            const modal = document.getElementById('video-modal');
+            const iframe = document.getElementById('youtube-video');
+            
+            // Video durdur
+            iframe.src = '';
+            modal.style.display = 'none';
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Close video modal when clicking outside
+        document.getElementById('video-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeVideo();
+            }
+        });
+    </script>
+</body>
+</html>

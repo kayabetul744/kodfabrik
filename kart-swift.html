@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift Değişkenler ve Veri Tipleri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #ff8c42;
+            --accent: #e55a2b;
+            --dark: #eff1f6;
+            --darker: #020617;
+            --light: #f4f4f5;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(71, 85, 105, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: var(--light);
+            min-height: 100vh;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(55, 118, 171, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 212, 59, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 60% 10%, rgba(16, 185, 129, 0.10) 0%, transparent 40%),
+                linear-gradient(120deg, #3776ab 0%, #f8fafc 60%, #ffd43b 100%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .game-title {
+            text-align: center;
+            margin: 2rem 0;
+            font-size: 2rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            aspect-ratio: 4/5;
+            perspective: 1000px;
+            cursor: pointer;
+            min-height: 350px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card-front {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            transform: rotateY(180deg);
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .card-description {
+            font-size: 1.1rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+
+        .card-example {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            text-align: left;
+            width: 100%;
+            font-size: 1rem;
+            white-space: pre;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .progress-bar {
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 9999px;
+            height: 10px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            border: 2px solid var(--primary);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .modal p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            background: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+
+            .game-title {
+                font-size: 1.5rem;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .card {
+                min-height: 300px;
+            }
+
+            .card-front {
+                padding: 1rem;
+            }
+
+            .card-title {
+                font-size: 1.3rem;
+            }
+
+            .card-description {
+                font-size: 1rem;
+            }
+
+            .card-example {
+                font-size: 0.9rem;
+                padding: 0.75rem;
+                max-height: 150px;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .modal h2 {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="game-title">Swift Değişkenler ve Veri Tipleri</h1>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="game-board">
+            <!-- Kartlar JavaScript ile eklenecek -->
+        </div>
+    </div>
+
+    <!-- Tebrik Modal -->
+    <div class="modal" id="congratsModal">
+        <div class="modal-content">
+            <h2>Tebrikler!</h2>
+            <p>Swift'teki tüm veri tiplerini başarıyla öğrendiniz. Artık Swift programlamada güçlü bir temele sahipsiniz!</p>
+            <button class="modal-btn" onclick="closeModal()">Tamam</button>
+        </div>
+    </div>
+
+    <script>
+        const cardData = [
+            {
+                type: 'Int',
+                title: 'Int',
+                description: 'Tam sayı değerler (32-bit veya 64-bit).',
+                example: `let sayi: Int = 42
+let negatif: Int = -1000
+let buyuk: Int = 9223372036854775807
+let minInt: Int = Int.min
+let maxInt: Int = Int.max`
+            },
+            {
+                type: 'Double',
+                title: 'Double',
+                description: '64-bit ondalıklı sayı (varsayılan).',
+                example: `let pi: Double = 3.14159265359
+let sicaklik: Double = -5.6
+let buyuk: Double = 1.7e308
+let kucuk: Double = 2.2e-308`
+            },
+            {
+                type: 'Bool',
+                title: 'Bool',
+                description: 'True veya False değerleri.',
+                example: `let dogru: Bool = true
+let yanlis: Bool = false
+let sonuc: Bool = 5 > 3
+let aktif: Bool = true`
+            },
+            {
+                type: 'String',
+                title: 'String',
+                description: 'Metinsel veriler.',
+                example: `let isim: String = "Ahmet"
+let metin: String = "Merhaba Dünya!"
+let template: String = "Merhaba \\(isim)!"
+let uzunMetin: String = """
+    Çok satırlı
+    metin yazabilirsiniz.
+"""`
+            },
+            {
+                type: 'Array',
+                title: 'Array',
+                description: 'Dinamik boyutlu dizi.',
+                example: `var sayilar: [Int] = [1, 2, 3, 4, 5]
+var isimler: [String] = ["Ali", "Ayşe"]
+var bos: [Int] = []
+sayilar.append(6)
+sayilar.remove(at: 0)`
+            },
+            {
+                type: 'Set',
+                title: 'Set',
+                description: 'Benzersiz elemanları tutan koleksiyon.',
+                example: `var sayilar: Set<Int> = [1, 2, 3, 4, 5]
+var isimler: Set<String> = ["Ali", "Ayşe", "Mehmet"]
+var bos: Set<Int> = []
+sayilar.insert(6)
+sayilar.remove(2)`
+            },
+            {
+                type: 'Dictionary',
+                title: 'Dictionary',
+                description: 'Anahtar-değer çiftlerini tutan sözlük.',
+                example: `var kullanici: [String: Any] = [
+    "ad": "Ayşe",
+    "yas": 30,
+    "aktif": true
+]
+kullanici["sehir"] = "İstanbul"
+let deger = kullanici["ad"]`
+            },
+            {
+                type: 'Optional',
+                title: 'Optional',
+                description: 'Değer olabilir veya olmayabilir.',
+                example: `var isim: String? = "Ahmet"
+var bos: String? = nil
+var sayi: Int? = 42
+var bosSayi: Int? = nil
+
+// Optional binding
+if let deger = isim {
+    print("İsim: \\(deger)")
+}`
+            }
+        ];
+
+        let flippedCards = 0;
+
+        function createCards() {
+            const gameBoard = document.querySelector('.game-board');
+            cardData.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3 class="card-title">${card.title}</h3>
+                            <p class="card-description">${card.description}</p>
+                            <pre class="card-example">${card.example}</pre>
+                        </div>
+                        <div class="card-back">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                `;
+
+                cardElement.addEventListener('click', () => flipCard(cardElement));
+                gameBoard.appendChild(cardElement);
+            });
+        }
+
+        function flipCard(cardElement) {
+            if (!cardElement.classList.contains('flipped')) {
+                cardElement.classList.add('flipped');
+                flippedCards++;
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progress = (flippedCards / cardData.length) * 100;
+            document.querySelector('.progress-fill').style.width = `${progress}%`;
+
+            if (flippedCards === cardData.length) {
+                setTimeout(showCongratsModal, 500);
+            }
+        }
+
+        function showCongratsModal() {
+            document.getElementById('congratsModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('congratsModal').style.display = 'none';
+        }
+
+        // Oyunu başlat
+        document.addEventListener('DOMContentLoaded', createCards);
+    </script>
+</body>
+</html>

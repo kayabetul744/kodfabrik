@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Değişkenler ve Veri Tipleri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #68217a;
+            --secondary: #8a2be2;
+            --accent: #4a148c;
+            --dark: #eff1f6;
+            --darker: #020617;
+            --light: #f4f4f5;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(71, 85, 105, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: var(--light);
+            min-height: 100vh;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(55, 118, 171, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 212, 59, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 60% 10%, rgba(16, 185, 129, 0.10) 0%, transparent 40%),
+                linear-gradient(120deg, #3776ab 0%, #f8fafc 60%, #ffd43b 100%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .game-title {
+            text-align: center;
+            margin: 2rem 0;
+            font-size: 2rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            aspect-ratio: 4/5;
+            perspective: 1000px;
+            cursor: pointer;
+            min-height: 350px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card-front {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            transform: rotateY(180deg);
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .card-description {
+            font-size: 1.1rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+
+        .card-example {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            text-align: left;
+            width: 100%;
+            font-size: 1rem;
+            white-space: pre;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .progress-bar {
+            background: rgba(104, 33, 122, 0.1);
+            border-radius: 9999px;
+            height: 10px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            border: 2px solid var(--primary);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .modal p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            background: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+
+            .game-title {
+                font-size: 1.5rem;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .card {
+                min-height: 300px;
+            }
+
+            .card-front {
+                padding: 1rem;
+            }
+
+            .card-title {
+                font-size: 1.3rem;
+            }
+
+            .card-description {
+                font-size: 1rem;
+            }
+
+            .card-example {
+                font-size: 0.9rem;
+                padding: 0.75rem;
+                max-height: 150px;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .modal h2 {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="game-title">C# Değişkenler ve Veri Tipleri</h1>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="game-board">
+            <!-- Kartlar JavaScript ile eklenecek -->
+        </div>
+    </div>
+
+    <!-- Tebrik Modal -->
+    <div class="modal" id="congratsModal">
+        <div class="modal-content">
+            <h2>Tebrikler!</h2>
+            <p>C#'taki tüm veri tiplerini başarıyla öğrendiniz. Artık C# programlamada güçlü bir temele sahipsiniz!</p>
+            <button class="modal-btn" onclick="closeModal()">Tamam</button>
+        </div>
+    </div>
+
+    <script>
+        const cardData = [
+            {
+                type: 'int',
+                title: 'int',
+                description: '32-bit işaretli tam sayı.',
+                example: `int sayi = 42;
+int negatif = -1000;
+int buyuk = 2147483647;
+int minInt = int.MinValue;
+int maxInt = int.MaxValue;`
+            },
+            {
+                type: 'long',
+                title: 'long',
+                description: '64-bit işaretli tam sayı.',
+                example: `long buyuk = 9223372036854775807L;
+long negatif = -9223372036854775808L;
+long minLong = long.MinValue;
+long maxLong = long.MaxValue;`
+            },
+            {
+                type: 'double',
+                title: 'double',
+                description: '64-bit ondalıklı sayı.',
+                example: `double pi = 3.14159265359;
+double sicaklik = -5.6;
+double buyuk = 1.7e308;
+double kucuk = 2.2e-308;`
+            },
+            {
+                type: 'string',
+                title: 'string',
+                description: 'Metinsel veriler.',
+                example: `string isim = "Ahmet";
+string metin = "Merhaba Dünya!";
+string template = $"Merhaba {isim}!";
+string uzunMetin = @"Çok satırlı
+metin yazabilirsiniz.";`
+            },
+            {
+                type: 'bool',
+                title: 'bool',
+                description: 'True veya False değerleri.',
+                example: `bool dogru = true;
+bool yanlis = false;
+bool sonuc = 5 > 3;
+bool aktif = true;`
+            },
+            {
+                type: 'char',
+                title: 'char',
+                description: '16-bit Unicode karakter.',
+                example: `char harf = 'A';
+char sembol = '€';
+char unicode = '\u0041';
+char emoji = '😀';`
+            },
+            {
+                type: 'decimal',
+                title: 'decimal',
+                description: '128-bit hassas ondalıklı sayı.',
+                example: `decimal para = 123.45m;
+decimal buyuk = 79228162514264337593543950335m;
+decimal kucuk = 0.0000000000000000000000000001m;
+decimal pi = 3.14159265359m;`
+            },
+            {
+                type: 'float',
+                title: 'float',
+                description: '32-bit ondalıklı sayı.',
+                example: `float pi = 3.14f;
+float sicaklik = -5.6f;
+float buyuk = 3.4e38f;
+float kucuk = 1.2e-45f;`
+            },
+            {
+                type: 'byte',
+                title: 'byte',
+                description: '8-bit işaretsiz tam sayı (0 ile 255 arası).',
+                example: `byte pozitif = 255;
+byte minByte = byte.MinValue;
+byte maxByte = byte.MaxValue;
+byte sayi = 100;`
+            },
+            {
+                type: 'short',
+                title: 'short',
+                description: '16-bit işaretli tam sayı.',
+                example: `short orta = 32767;
+short negatif = -32768;
+short minShort = short.MinValue;
+short maxShort = short.MaxValue;`
+            },
+            {
+                type: 'uint',
+                title: 'uint',
+                description: '32-bit işaretsiz tam sayı.',
+                example: `uint pozitif = 4294967295;
+uint minUint = uint.MinValue;
+uint maxUint = uint.MaxValue;
+uint sayi = 1000000;`
+            },
+            {
+                type: 'ulong',
+                title: 'ulong',
+                description: '64-bit işaretsiz tam sayı.',
+                example: `ulong pozitif = 18446744073709551615UL;
+ulong minUlong = ulong.MinValue;
+ulong maxUlong = ulong.MaxValue;
+ulong buyuk = 1000000000000UL;`
+            },
+            {
+                type: 'object',
+                title: 'object',
+                description: 'Tüm tiplerin üst sınıfı.',
+                example: `object herhangi = 42;
+object herhangi2 = "Merhaba";
+object herhangi3 = true;
+object herhangi4 = new int[] { 1, 2, 3 };`
+            },
+            {
+                type: 'dynamic',
+                title: 'dynamic',
+                description: 'Dinamik tip (tip kontrolü yok).',
+                example: `dynamic degisken = 42;
+degisken = "Merhaba";
+degisken = true;
+degisken = new int[] { 1, 2, 3 };
+// Tip kontrolü yok`
+            },
+            {
+                type: 'var',
+                title: 'var',
+                description: 'Tip çıkarımı ile değişken tanımlama.',
+                example: `var sayi = 42; // int
+var metin = "Merhaba"; // string
+var liste = new List<int>(); // List<int>
+var dogru = true; // bool`
+            },
+            {
+                type: 'array',
+                title: 'Array',
+                description: 'Sabit boyutlu dizi.',
+                example: `int[] sayilar = { 1, 2, 3, 4, 5 };
+string[] isimler = { "Ali", "Ayşe" };
+int[] bos = new int[5];
+var ilk = sayilar[0];`
+            },
+            {
+                type: 'List',
+                title: 'List',
+                description: 'Dinamik boyutlu liste.',
+                example: `List<int> sayilar = new List<int> { 1, 2, 3, 4, 5 };
+List<string> isimler = new List<string> { "Ali", "Ayşe" };
+sayilar.Add(6);
+sayilar.Remove(2);
+var boyut = sayilar.Count;`
+            },
+            {
+                type: 'Dictionary',
+                title: 'Dictionary',
+                description: 'Anahtar-değer çiftlerini tutan sözlük.',
+                example: `Dictionary<string, object> kullanici = new Dictionary<string, object>
+{
+    { "ad", "Ayşe" },
+    { "yas", 30 },
+    { "aktif", true }
+};
+kullanici["sehir"] = "İstanbul";
+var deger = kullanici["ad"];`
+            },
+            {
+                type: 'Tuple',
+                title: 'Tuple',
+                description: 'Farklı tiplerde elemanları tutan yapı.',
+                example: `var kullanici = (ad: "Ahmet", yas: 25, aktif: true);
+var renk = (r: 255, g: 0, b: 0);
+var (ad, yas, aktif) = kullanici;
+var ilk = kullanici.ad;`
+            },
+            {
+                type: 'Nullable',
+                title: 'Nullable',
+                description: 'Null değer alabilen tipler.',
+                example: `int? sayi = 42;
+int? bos = null;
+string? isim = "Ahmet";
+string? bosIsim = null;
+
+// Null coalescing
+var deger = sayi ?? 0;
+var isimDeger = bosIsim ?? "Bilinmiyor";`
+            },
+            {
+                type: 'enum',
+                title: 'Enum',
+                description: 'Sabit değerler listesi.',
+                example: `enum Renk
+{
+    Kirmizi,
+    Yesil,
+    Mavi
+}
+
+Renk seciliRenk = Renk.Kirmizi;
+var renkler = Enum.GetValues<Renk>();`
+            }
+        ];
+
+        let flippedCards = 0;
+
+        function createCards() {
+            const gameBoard = document.querySelector('.game-board');
+            cardData.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3 class="card-title">${card.title}</h3>
+                            <p class="card-description">${card.description}</p>
+                            <pre class="card-example">${card.example}</pre>
+                        </div>
+                        <div class="card-back">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                `;
+
+                cardElement.addEventListener('click', () => flipCard(cardElement));
+                gameBoard.appendChild(cardElement);
+            });
+        }
+
+        function flipCard(cardElement) {
+            if (!cardElement.classList.contains('flipped')) {
+                cardElement.classList.add('flipped');
+                flippedCards++;
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progress = (flippedCards / cardData.length) * 100;
+            document.querySelector('.progress-fill').style.width = `${progress}%`;
+
+            if (flippedCards === cardData.length) {
+                setTimeout(showCongratsModal, 500);
+            }
+        }
+
+        function showCongratsModal() {
+            document.getElementById('congratsModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('congratsModal').style.display = 'none';
+        }
+
+        // Oyunu başlat
+        document.addEventListener('DOMContentLoaded', createCards);
+    </script>
+</body>
+</html>

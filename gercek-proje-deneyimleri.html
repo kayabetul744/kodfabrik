@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerçek Proje Deneyimleri | KODFABRİK</title>
+  <meta name="description" content="Gerçek dünya yazılım projeleri örnekleri ve ilham verici deneyimler.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #a084ee;
+      --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --bg-light: #f8f9fa;
+      --text-dark: #22223b;
+      --text-muted: #6c757d;
+      --card-bg: #fff;
+      --border-color: #e5e7eb;
+    }
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+    }
+    .section-title {
+      color: var(--primary-color);
+      font-weight: 800;
+      font-size: 2.1rem;
+      margin-top: 2.5rem;
+      margin-bottom: 1.2rem;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 2.5rem auto;
+      font-size: 1.1rem;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto 2.5rem auto;
+      padding: 0 1rem;
+    }
+    .project-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(102,126,234,0.10);
+      border: 1px solid var(--border-color);
+      padding: 1.5rem 1.2rem 1.2rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      min-height: 260px;
+    }
+    .project-card:hover {
+      box-shadow: 0 8px 32px rgba(102,126,234,0.18);
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--primary-color);
+    }
+    .project-title {
+      color: var(--secondary-color);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .project-desc {
+      color: var(--text-dark);
+      font-size: 1.05rem;
+      margin-bottom: 0.7rem;
+    }
+    .project-tech {
+      font-size: 0.98rem;
+      color: var(--primary-color);
+      margin-bottom: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .project-link {
+      margin-top: auto;
+      display: inline-block;
+      color: #fff;
+      background: var(--bg-gradient);
+      border-radius: 8px;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.98rem;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 2px 8px rgba(102,126,234,0.13);
+    }
+    .project-link:hover {
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      color: #fff;
+      transform: translateY(-2px) scale(1.03);
+    }
+    @media (max-width: 600px) {
+      .section-title { font-size: 1.3rem; }
+      .project-card { padding: 1rem 0.5rem; min-height: 180px; }
+      .project-title { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="section-title"></h1>
+  <div class="section-desc">
+    İlham alabileceğiniz, farklı alanlardan gerçek yazılım projeleri örnekleri. Her biri modern teknolojilerle geliştirilmiş, iş dünyasında karşılığı olan projelerdir.
+  </div>
+  <div class="project-grid">
+    <!-- Proje Kartları -->
+    <div class="project-card">
+      <div class="project-title"><i class="fas fa-store me-1"></i> E-Ticaret Platformu</div>
+      <div class="project-desc">Çok satıcılı, ödeme entegrasyonlu, mobil uyumlu bir e-ticaret platformu. Ürün yönetimi, sepet, sipariş takibi ve kullanıcı paneli içerir.</div>
+      <div class="project-tech">React, Node.js, MongoDB, Stripe API</div>
+      <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Demo / Github</a>
+    </div>
+    <div class="project-card">
+      <div class="project-title"><i class="fas fa-chart-line me-1"></i> Finans Dashboard</div>
+      <div class="project-desc">Gerçek zamanlı veri görselleştirme, gelir-gider analizi ve raporlama sunan finans yönetim paneli. Kullanıcıya özel grafikler ve bildirimler.</div>
+      <div class="project-tech">Vue.js, Firebase, Chart.js</div>
+      <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Demo / Github</a>
+    </div>
+    <div class="project-card">
+      <div class="project-title"><i class="fas fa-graduation-cap me-1"></i> Online Eğitim Platformu</div>
+      <div class="project-desc">Video dersler, quizler, öğrenci paneli ve eğitmen yönetimi ile kapsamlı bir LMS (Learning Management System).</div>
+      <div class="project-tech">Django, PostgreSQL, Bootstrap</div>
+      <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Demo / Github</a>
+    </div>
+    <div class="project-card">
+      <div class="project-title"><i class="fas fa-mobile-alt me-1"></i> Mobil Sağlık Takip Uygulaması</div>
+      <div class="project-desc">Kullanıcıların günlük sağlık verilerini (adım, su, uyku) takip edebildiği, bildirimli ve grafik destekli mobil uygulama.</div>
+      <div class="project-tech">Flutter, Firebase, REST API</div>
+      <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Demo / Github</a>
+    </div>
+    <div class="project-card">
+      <div class="project-title"><i class="fas fa-robot me-1"></i> Chatbot Destek Sistemi</div>
+      <div class="project-desc">Müşteri hizmetleri için doğal dil işleme tabanlı, çok kanallı (web, WhatsApp) chatbot çözümü.</div>
+      <div class="project-tech">Python, FastAPI, Dialogflow</div>
+      <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Demo / Github</a>
+    </div>
+    <div class="project-card">
+      <div class="project-title"><i class="fas fa-leaf me-1"></i> Akıllı Tarım IoT Platformu</div>
+      <div class="project-desc">Sensör verisiyle sulama, gübreleme ve hava durumu takibi yapan, çiftçilere özel IoT paneli.</div>
+      <div class="project-tech">Raspberry Pi, Node-RED, MQTT, React</div>
+      <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Demo / Github</a>
+    </div>
+    <div class="project-card">
+      <div class="project-title"><i class="fas fa-bus me-1"></i> Akıllı Ulaşım ve Rota Planlama</div>
+      <div class="project-desc">Toplu taşıma için gerçek zamanlı rota, durak ve araç takibi sunan web uygulaması.</div>
+      <div class="project-tech">Angular, Google Maps API, Node.js</div>
+      <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Demo / Github</a>
+    </div>
+    <div class="project-card">
+      <div class="project-title"><i class="fas fa-cloud me-1"></i> Bulut Depolama Servisi</div>
+      <div class="project-desc">Kullanıcıların dosya yükleyip paylaşabildiği, güvenli ve hızlı bir bulut depolama platformu.</div>
+      <div class="project-tech">Java, Spring Boot, AWS S3</div>
+      <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Demo / Github</a>
+    </div>
+    <div class="project-card">
+      <div class="project-title"><i class="fas fa-heartbeat me-1"></i> Yapay Zeka ile Hastalık Tahmini</div>
+      <div class="project-desc">Hasta verileriyle makine öğrenmesi kullanarak hastalık risk analizi yapan sağlık uygulaması.</div>
+      <div class="project-tech">Python, scikit-learn, Streamlit</div>
+      <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Demo / Github</a>
+    </div>
+    <div class="project-card">
+      <div class="project-title"><i class="fas fa-globe me-1"></i> Çok Dilli Blog Platformu</div>
+      <div class="project-desc">Kullanıcıların birden fazla dilde içerik üretebildiği, SEO uyumlu blog platformu.</div>
+      <div class="project-tech">Next.js, Prisma, MySQL</div>
+      <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Demo / Github</a>
+    </div>
+  </div>
+</body>
+</html>

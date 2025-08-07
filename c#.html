@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>C# Öğrenme - KODFABRİK</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --csharp-primary: #178600;
+                --csharp-secondary: #68217a;
+                --primary-color: #178600;
+                --text-primary: #111827;
+                --text-secondary: #6b7280;
+                --border-color: #e5e7eb;
+            }
+
+            body {
+                font-family: "Inter", sans-serif;
+                color: var(--text-primary);
+                min-height: 100vh;
+                background-color: #f8fafc;
+                background-image:
+                    radial-gradient(circle at 20% 30%, rgba(55, 118, 171, 0.18) 0%, transparent 40%),
+                    radial-gradient(circle at 80% 70%, rgba(255, 212, 59, 0.15) 0%, transparent 40%),
+                    radial-gradient(circle at 60% 10%, rgba(16, 185, 129, 0.10) 0%, transparent 40%),
+                    linear-gradient(120deg, #3776ab 0%, #f8fafc 60%, #ffd43b 100%);
+                background-attachment: fixed;
+            }
+
+            .navbar {
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(20px);
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-brand {
+                font-family: "JetBrains Mono", monospace;
+                font-weight: 700;
+                color: var(--primary-color) !important;
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                background: linear-gradient(
+                    135deg,
+                    rgba(23, 134, 0, 0.1) 0%,
+                    rgba(104, 33, 122, 0.1) 100%
+                );
+                padding: 6rem 0;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .hero::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23178600" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            }
+
+            .hero-content {
+                position: relative;
+                z-index: 1;
+            }
+
+            .csharp-icon {
+                width: 120px;
+                height: 120px;
+                background: linear-gradient(
+                    135deg,
+                    var(--csharp-primary),
+                    var(--csharp-secondary)
+                );
+                border-radius: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 2rem;
+                box-shadow: 0 20px 40px rgba(23, 134, 0, 0.2);
+            }
+
+            .section-title {
+                font-size: 3.5rem;
+                font-weight: 800;
+                background: linear-gradient(
+                    135deg,
+                    var(--csharp-primary),
+                    var(--csharp-secondary)
+                );
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin-bottom: 1rem;
+            }
+
+            .feature-card {
+                background: white;
+                border: 1px solid var(--border-color);
+                border-radius: 16px;
+                padding: 2rem;
+                height: 100%;
+                transition: all 0.3s ease;
+            }
+
+            .feature-card:hover {
+                border-color: var(--csharp-primary);
+                box-shadow: 0 10px 40px rgba(23, 134, 0, 0.1);
+                transform: translateY(-5px);
+            }
+
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                background: linear-gradient(
+                    135deg,
+                    var(--csharp-primary),
+                    var(--csharp-secondary)
+                );
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 1.5rem;
+            }
+
+            .btn-csharp {
+                background: linear-gradient(
+                    135deg,
+                    var(--csharp-primary),
+                    var(--csharp-secondary)
+                );
+                border: none;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 25px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                text-decoration: none;
+                display: inline-block;
+            }
+
+            .btn-csharp:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 25px rgba(23, 134, 0, 0.3);
+                color: white;
+            }
+
+            .code-example {
+                background: #1e293b;
+                color: #e2e8f0;
+                border-radius: 12px;
+                padding: 1.5rem;
+                font-family: "JetBrains Mono", monospace;
+                margin: 2rem 0;
+                overflow-x: auto;
+            }
+
+            .code-comment {
+                color: #94a3b8;
+            }
+
+            .code-keyword {
+                color: #60a5fa;
+            }
+
+            .code-string {
+                color: #34d399;
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="codefabrik.html">
+                    <i class="fas fa-code me-2"></i>KODFABRİK
+                </a>
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="oyunlastirilmis-ogrenme.html">
+                        <i class="fas fa-arrow-left me-1"></i>Geri Dön
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div style="margin-top: 80px">
+            <section class="hero">
+                <div class="container hero-content">
+                    <div class="text-center">
+                        <div class="csharp-icon">
+                            <i
+                                class="fas fa-code text-white"
+                                style="font-size: 3rem"
+                            ></i>
+                        </div>
+                        <h1 class="section-title">C#</h1>
+                        <p
+                            class="lead"
+                            style="
+                                color: var(--text-secondary);
+                                font-size: 1.3rem;
+                                max-width: 600px;
+                                margin: 0 auto 2rem;
+                            "
+                        >
+                            Microsoft tarafından geliştirilen, .NET platformu için tasarlanmış modern programlama dili. Windows uygulamaları, web geliştirme ve oyun programlama için güçlü bir seçenek.
+                        </p>
+                        <a href="#start-learning" class="btn-csharp"
+                            >Öğrenmeye Başla</a
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-5" id="start-learning">
+                <div class="container">
+                    <div class="row mb-5">
+                        <div class="col-12 text-center">
+                            <h2 style="font-weight: 700; margin-bottom: 1rem">
+                                Neden C#?
+                            </h2>
+                            <p
+                                style="
+                                    color: var(--text-secondary);
+                                    font-size: 1.1rem;
+                                "
+                            >
+                                C#'ı öğrenmek için birçok sebep var
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-4 mb-4">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fab fa-microsoft text-white"></i>
+                                </div>
+                                <h5>Windows Uygulamaları</h5>
+                                <p style="color: var(--text-secondary)">
+                                    WPF, WinForms ile güçlü masaüstü uygulamaları ve Windows servisleri geliştirebilirsiniz.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 mb-4">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-globe text-white"></i>
+                                </div>
+                                <h5>Web Geliştirme</h5>
+                                <p style="color: var(--text-secondary)">
+                                    ASP.NET Core ile modern web uygulamaları, API'ler ve mikroservisler geliştirebilirsiniz.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 mb-4">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-gamepad text-white"></i>
+                                </div>
+                                <h5>Oyun Geliştirme</h5>
+                                <p style="color: var(--text-secondary)">
+                                    Unity oyun motoru ile 2D ve 3D oyunlar geliştirebilir, oyun programlama kariyeri kurabilirsiniz.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 mb-4">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-mobile-alt text-white"></i>
+                                </div>
+                                <h5>Mobil Uygulamalar</h5>
+                                <p style="color: var(--text-secondary)">
+                                    Xamarin ile iOS ve Android için cross-platform mobil uygulamalar geliştirebilirsiniz.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 mb-4">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shield-alt text-white"></i>
+                                </div>
+                                <h5>Tip Güvenliği</h5>
+                                <p style="color: var(--text-secondary)">
+                                    Statik tip sistemi ve güçlü OOP özellikleri ile güvenli ve sürdürülebilir kod yazabilirsiniz.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 mb-4">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-building text-white"></i>
+                                </div>
+                                <h5>Kurumsal Kullanım</h5>
+                                <p style="color: var(--text-secondary)">
+                                    Büyük şirketler tarafından tercih edilen, kurumsal uygulamalar için ideal dil.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-5" style="background: white">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <h3 style="font-weight: 700; margin-bottom: 1.5rem">
+                                İlk C# Programınız
+                            </h3>
+                            <p
+                                style="
+                                    color: var(--text-secondary);
+                                    margin-bottom: 2rem;
+                                "
+                            >
+                                C# ile programlamaya giriş yapmak çok kolay. İşte basit bir örnek:
+                            </p>
+                            <div class="code-example">
+                                <span class="code-comment">// Merhaba Dünya programı</span><br>
+                                <span class="code-keyword">using</span> System;<br><br>
+                                <span class="code-keyword">class</span> <span class="code-string">Program</span><br>
+                                {<br>
+                                &nbsp;&nbsp;<span class="code-keyword">static void</span> <span class="code-string">Main</span>(string[] args)<br>
+                                &nbsp;&nbsp;{<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(<span class="code-string">"Merhaba, KODFABRİK!"</span>);<br>
+                                &nbsp;&nbsp;}<br>
+                                }<br><br>
+                                <span class="code-comment">// Class örneği</span><br>
+                                <span class="code-keyword">public class</span> <span class="code-string">Person</span><br>
+                                {<br>
+                                &nbsp;&nbsp;<span class="code-keyword">public</span> string Name { <span class="code-keyword">get</span>; <span class="code-keyword">set</span>; }<br>
+                                &nbsp;&nbsp;<span class="code-keyword">public</span> <span class="code-keyword">int</span> Age { <span class="code-keyword">get</span>; <span class="code-keyword">set</span>; }<br><br>
+                                &nbsp;&nbsp;<span class="code-keyword">public</span> string Greet()<br>
+                                &nbsp;&nbsp;{<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-string">$"Merhaba {Name}, yaşınız {Age}!"</span>;<br>
+                                &nbsp;&nbsp;}<br>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <h3 style="font-weight: 700; margin-bottom: 1.5rem">
+                                Öğrenme Yolculuğunuz
+                            </h3>
+                            <div class="list-group">
+                                <div class="list-group-item border-0 ps-0">
+                                    <div class="d-flex align-items-center">
+                                        <div class="feature-icon me-3" style="width: 40px; height: 40px">
+                                            <span style="color: white; font-weight: bold;">1</span>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-1">Temel Sözdizimi</h6>
+                                            <small style="color: var(--text-secondary);">Değişkenler, fonksiyonlar ve temel tipler</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="list-group-item border-0 ps-0">
+                                    <div class="d-flex align-items-center">
+                                        <div class="feature-icon me-3" style="width: 40px; height: 40px">
+                                            <span style="color: white; font-weight: bold;">2</span>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-1">OOP</h6>
+                                            <small style="color: var(--text-secondary);">Class'lar, inheritance ve polymorphism</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="list-group-item border-0 ps-0">
+                                    <div class="d-flex align-items-center">
+                                        <div class="feature-icon me-3" style="width: 40px; height: 40px">
+                                            <span style="color: white; font-weight: bold;">3</span>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-1">LINQ</h6>
+                                            <small style="color: var(--text-secondary);">Language Integrated Query ile veri işleme</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="list-group-item border-0 ps-0">
+                                    <div class="d-flex align-items-center">
+                                        <div class="feature-icon me-3" style="width: 40px; height: 40px">
+                                            <span style="color: white; font-weight: bold;">4</span>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-1">.NET Framework</h6>
+                                            <small style="color: var(--text-secondary);">ASP.NET Core, WPF ve Unity ile uygulama geliştirme</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                class="py-5"
+                style="
+                    background: linear-gradient(
+                        135deg,
+                        rgba(23, 134, 0, 0.05) 0%,
+                        rgba(104, 33, 122, 0.05) 100%
+                    );
+                "
+            >
+                <div class="container text-center">
+                    <h2 style="font-weight: 700; margin-bottom: 1rem">
+                        Hemen Başlayın!
+                    </h2>
+                    <p
+                        style="
+                            color: var(--text-secondary);
+                            margin-bottom: 2rem;
+                            font-size: 1.1rem;
+                        "
+                    >
+                        C# öğrenme yolculuğunuza bugün başlayın. Windows uygulamaları, web geliştirme ve oyun programlama ile güçlü kariyer fırsatları yakalayın.
+                    </p>
+                    <a
+                        href="#"
+                        class="btn-csharp me-3"
+                        >Kursa Başla</a
+                    >
+                    <a
+                        href="oyunlastirilmis-ogrenme.html"
+                        class="btn btn-outline-secondary"
+                        >Diğer Dilleri Keşfet</a
+                    >
+                </div>
+            </section>
+
+           
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            console.log(
+                "%cC# Öğrenmeye Hoş Geldiniz! 🟢",
+                "color: #178600; font-size: 18px; font-weight: bold;",
+            );
+            console.log(
+                "%cMicrosoft .NET platformu için tasarlanmış modern programlama dili",
+                "color: #6b7280; font-size: 14px;",
+            );
+        </script>
+    </body>
+</html>

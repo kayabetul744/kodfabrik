@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer - Verimli Çalışma</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --border-radius: 15px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+        }
+
+        .mode-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .mode-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .mode-btn.active {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer-container {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .current-mode {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: var(--success-color);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--warning-color);
+            color: #000;
+        }
+
+        .btn-secondary:hover {
+            background: #e0a800;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .stats-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stats-item {
+            text-align: center;
+            color: #fff;
+        }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stats-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .theme-toggle i {
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        .progress-ring {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 2rem;
+        }
+
+        .progress-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring circle {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+        }
+
+        .progress-ring .bg {
+            stroke: rgba(255, 255, 255, 0.2);
+        }
+
+        .progress-ring .progress {
+            stroke: #fff;
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            transition: stroke-dashoffset 0.3s ease;
+        }
+
+        .timer-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .progress-ring {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .timer-text {
+                font-size: 2.5rem;
+            }
+            
+            .mode-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .mode-btn {
+                width: 200px;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success-color);
+            color: #fff;
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            z-index: 1000;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateX(-50%) translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .pulse {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🍅 Pomodoro Timer</h1>
+            <p>Verimli çalışma için zaman yönetimi</p>
+        </div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="setMode('pomodoro')">
+                🍅 Pomodoro (25dk)
+            </button>
+            <button class="mode-btn" onclick="setMode('shortBreak')">
+                ☕ Kısa Mola (5dk)
+            </button>
+            <button class="mode-btn" onclick="setMode('longBreak')">
+                🛏️ Uzun Mola (15dk)
+            </button>
+        </div>
+
+        <div class="timer-container">
+            <div class="progress-ring">
+                <svg>
+                    <circle class="bg" cx="150" cy="150" r="140"></circle>
+                    <circle class="progress" cx="150" cy="150" r="140"></circle>
+                </svg>
+                <div class="timer-text" id="timerDisplay">25:00</div>
+            </div>
+            <div class="current-mode" id="currentMode">🍅 Pomodoro zamanı</div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="startTimer()" id="startBtn">
+                <i class="fas fa-play"></i> Başlat
+            </button>
+            <button class="btn btn-secondary" onclick="pauseTimer()" id="pauseBtn" style="display: none;">
+                <i class="fas fa-pause"></i> Duraklat
+            </button>
+            <button class="btn btn-danger" onclick="resetTimer()">
+                <i class="fas fa-redo"></i> Sıfırla
+            </button>
+        </div>
+
+        <div class="stats-container">
+            <div class="stats-row">
+                <div class="stats-item">
+                    <span class="stats-number" id="todayPomodoros">0</span>
+                    <span class="stats-label">Bugünkü Pomodoro</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-number" id="totalPomodoros">0</span>
+                    <span class="stats-label">Toplam Pomodoro</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-number" id="currentStreak">0</span>
+                    <span class="stats-label">Günlük Seri</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        class PomodoroTimer {
+            constructor() {
+                this.timeLeft = 25 * 60;
+                this.totalTime = 25 * 60;
+                this.isRunning = false;
+                this.currentMode = 'pomodoro';
+                this.interval = null;
+                this.pomodorosCompleted = 0;
+                this.pomodorosToday = 0;
+                this.totalPomodoros = 0;
+                this.currentStreak = 0;
+                this.lastCompletedDate = null;
+                
+                this.loadStats();
+                this.updateDisplay();
+                this.updateStats();
+            }
+
+            setMode(mode) {
+                this.currentMode = mode;
+                this.isRunning = false;
+                clearInterval(this.interval);
+                
+                switch(mode) {
+                    case 'pomodoro':
+                        this.timeLeft = 25 * 60;
+                        this.totalTime = 25 * 60;
+                        break;
+                    case 'shortBreak':
+                        this.timeLeft = 5 * 60;
+                        this.totalTime = 5 * 60;
+                        break;
+                    case 'longBreak':
+                        this.timeLeft = 15 * 60;
+                        this.totalTime = 15 * 60;
+                        break;
+                }
+                
+                this.updateDisplay();
+                this.updateModeButtons();
+                this.updateCurrentModeText();
+            }
+
+            start() {
+                if (!this.isRunning) {
+                    this.isRunning = true;
+                    this.interval = setInterval(() => {
+                        this.timeLeft--;
+                        this.updateDisplay();
+                        
+                        if (this.timeLeft <= 0) {
+                            this.complete();
+                        }
+                    }, 1000);
+                }
+            }
+
+            pause() {
+                this.isRunning = false;
+                clearInterval(this.interval);
+            }
+
+            reset() {
+                this.pause();
+                this.timeLeft = this.totalTime;
+                this.updateDisplay();
+            }
+
+            complete() {
+                this.pause();
+                this.playNotification();
+                this.showNotification();
+                
+                if (this.currentMode === 'pomodoro') {
+                    this.pomodorosCompleted++;
+                    this.pomodorosToday++;
+                    this.totalPomodoros++;
+                    this.updateStats();
+                    this.saveStats();
+                    
+                    if (this.pomodorosCompleted % 4 === 0) {
+                        setTimeout(() => {
+                            this.setMode('longBreak');
+                        }, 2000);
+                    } else {
+                        setTimeout(() => {
+                            this.setMode('shortBreak');
+                        }, 2000);
+                    }
+                } else {
+                    setTimeout(() => {
+                        this.setMode('pomodoro');
+                    }, 2000);
+                }
+            }
+
+            updateDisplay() {
+                const minutes = Math.floor(this.timeLeft / 60);
+                const seconds = this.timeLeft % 60;
+                const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                document.getElementById('timerDisplay').textContent = display;
+                
+                const progress = ((this.totalTime - this.timeLeft) / this.totalTime) * 283;
+                document.querySelector('.progress').style.strokeDashoffset = 283 - progress;
+            }
+
+            updateModeButtons() {
+                const buttons = document.querySelectorAll('.mode-btn');
+                buttons.forEach(btn => btn.classList.remove('active'));
+                
+                const activeButton = document.querySelector(`[onclick="setMode('${this.currentMode}')"]`);
+                if (activeButton) {
+                    activeButton.classList.add('active');
+                }
+            }
+
+            updateCurrentModeText() {
+                const modeTexts = {
+                    'pomodoro': '🍅 Pomodoro zamanı',
+                    'shortBreak': '☕ Kısa mola zamanı',
+                    'longBreak': '🛏️ Uzun mola zamanı'
+                };
+                
+                document.getElementById('currentMode').textContent = modeTexts[this.currentMode];
+            }
+
+            updateStats() {
+                document.getElementById('todayPomodoros').textContent = this.pomodorosToday;
+                document.getElementById('totalPomodoros').textContent = this.totalPomodoros;
+                document.getElementById('currentStreak').textContent = this.currentStreak;
+            }
+
+            loadStats() {
+                const saved = localStorage.getItem('pomodoro-stats');
+                if (saved) {
+                    const stats = JSON.parse(saved);
+                    this.totalPomodoros = stats.totalPomodoros || 0;
+                    this.lastCompletedDate = stats.lastCompletedDate;
+                    
+                    const today = new Date().toDateString();
+                    if (this.lastCompletedDate !== today) {
+                        this.pomodorosToday = 0;
+                        this.currentStreak = stats.currentStreak || 0;
+                    } else {
+                        this.pomodorosToday = stats.pomodorosToday || 0;
+                        this.currentStreak = stats.currentStreak || 0;
+                    }
+                }
+            }
+
+            saveStats() {
+                const today = new Date().toDateString();
+                const stats = {
+                    totalPomodoros: this.totalPomodoros,
+                    pomodorosToday: this.pomodorosToday,
+                    currentStreak: this.currentStreak,
+                    lastCompletedDate: today
+                };
+                localStorage.setItem('pomodoro-stats', JSON.stringify(stats));
+            }
+
+            playNotification() {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(600, audioContext.currentTime + 0.1);
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime + 0.2);
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.3);
+            }
+
+            showNotification() {
+                const messages = {
+                    'pomodoro': 'Mola zamanı! 🎉',
+                    'shortBreak': 'Pomodoro zamanı! 🍅',
+                    'longBreak': 'Pomodoro zamanı! 🍅'
+                };
+                
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.textContent = messages[this.currentMode];
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+                
+                if (Notification.permission === 'granted') {
+                    new Notification('Pomodoro Timer', {
+                        body: messages[this.currentMode],
+                        icon: '🍅'
+                    });
+                }
+            }
+        }
+
+        let pomodoroTimer = new PomodoroTimer();
+
+        function setMode(mode) {
+            pomodoroTimer.setMode(mode);
+        }
+
+        function startTimer() {
+            pomodoroTimer.start();
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('pauseBtn').style.display = 'inline-block';
+            document.querySelector('.timer-container').classList.add('pulse');
+        }
+
+        function pauseTimer() {
+            pomodoroTimer.pause();
+            document.getElementById('startBtn').style.display = 'inline-block';
+            document.getElementById('pauseBtn').style.display = 'none';
+            document.querySelector('.timer-container').classList.remove('pulse');
+        }
+
+        function resetTimer() {
+            pomodoroTimer.reset();
+            document.getElementById('startBtn').style.display = 'inline-block';
+            document.getElementById('pauseBtn').style.display = 'none';
+            document.querySelector('.timer-container').classList.remove('pulse');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        }
+
+        if ('Notification' in window) {
+            Notification.requestPermission();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            pomodoroTimer.updateModeButtons();
+            pomodoroTimer.updateCurrentModeText();
+        });
+    </script>
+</body>
+</html>
